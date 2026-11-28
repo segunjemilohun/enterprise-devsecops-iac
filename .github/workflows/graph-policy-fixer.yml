@@ -39,7 +39,7 @@ jobs:
           chmod +x opa && sudo mv opa /usr/local/bin/opa
           curl -fL --retry 3 "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" | tar xz conftest
           sudo mv conftest /usr/local/bin/conftest
-          opa version | head -1; conftest --version; tflint --version | head -1; terraform version | head -1
+          opa version; conftest --version; tflint --version; terraform version
 
       - name: Rego check and unit tests
         run: |
