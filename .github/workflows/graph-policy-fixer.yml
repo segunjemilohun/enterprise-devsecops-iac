@@ -56,7 +56,7 @@ jobs:
 
       - name: Fixture MUST fail graph_security exactly as documented
         run: |
-          scripts/make_plan.sh tests/fixtures/bad
+          bash scripts/make_plan.sh tests/fixtures/bad
           conftest test tests/fixtures/bad/plan.json -p policies -n graph_security -o json > "$RUNNER_TEMP/bad.json" || true
           n=$(jq '[.[] | (.failures // []) | length] | add' "$RUNNER_TEMP/bad.json")
           echo "graph_security failures on the bad fixture: $n (expected 6)"
@@ -99,7 +99,7 @@ jobs:
 
       - name: Findings must drop after the fix
         run: |
-          scripts/make_plan.sh "$RUNNER_TEMP/demo"
+          bash scripts/make_plan.sh "$RUNNER_TEMP/demo"
           conftest test "$RUNNER_TEMP/demo/plan.json" -p policies -n graph_security -o json > "$RUNNER_TEMP/after.json" || true
           n=$(jq '[.[] | (.failures // []) | length] | add' "$RUNNER_TEMP/after.json")
           echo "graph_security failures after fix_all: $n (was 6)"

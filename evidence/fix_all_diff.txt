@@ -1,0 +1,43 @@
+--- tests/fixtures/bad/network.tf	2026-11-27 12:44:16.467857999 +0100
++++ /home/ubuntu/iac-ci/network.tf	2026-11-28 21:25:10.734981404 +0100
+@@ -2,15 +2,17 @@
+   name = "open-egress"
+ 
+   egress {
+-    from_port   = 0
+-    to_port     = 0
+-    protocol    = "-1"
++    from_port   = 443
++    to_port     = 443
++    protocol    = "tcp"
+     cidr_blocks = ["0.0.0.0/0"]
+   }
+ }
+ 
+ resource "aws_vpc_security_group_egress_rule" "all" {
+   security_group_id = aws_security_group.open.id
+-  ip_protocol       = "-1"
++  ip_protocol       = "tcp"
++  from_port         = 443
++  to_port           = 443
+   cidr_ipv4         = "0.0.0.0/0"
+ }
+--- tests/fixtures/bad/storage.tf	2026-11-27 12:44:16.467857999 +0100
++++ /home/ubuntu/iac-ci/storage.tf	2026-11-28 21:24:14.452770054 +0100
+@@ -2,6 +2,16 @@
+   bucket = "demo-data-bucket-fixture"
+ }
+ 
++resource "aws_s3_bucket_server_side_encryption_configuration" "data_sse" {
++  bucket = aws_s3_bucket.data.id
++
++  rule {
++    apply_server_side_encryption_by_default {
++      sse_algorithm = "AES256"
++    }
++  }
++}
++
+ resource "aws_s3_bucket" "logs" {
+   bucket = "demo-logs-bucket-fixture"
+ }

@@ -1,0 +1,56 @@
+{
+  "mode": "all",
+  "tf_dir": "/home/ubuntu/iac-all2",
+  "applied": false,
+  "rolled_back": true,
+  "stages": [
+    {
+      "stage": "appsec",
+      "status": "SKIPPED",
+      "detail": "no Semgrep report"
+    },
+    {
+      "stage": "checkov-autofixer",
+      "status": "FAIL",
+      "detail": "exit 1"
+    },
+    {
+      "stage": "rollback",
+      "status": "OK",
+      "detail": "all files restored: terraform_autofixer.py exited 1"
+    }
+  ],
+  "findings": [
+    {
+      "stage": "checkov-autofixer",
+      "rule": "IAM_WILDCARD",
+      "address": "aws_iam_role_policy.create",
+      "class": "MANUAL",
+      "action_or_guidance": "wildcard IAM needs a human-authored least-privilege policy"
+    },
+    {
+      "stage": "checkov-autofixer",
+      "rule": "IAM_WILDCARD",
+      "address": "aws_iam_role_policy.pass",
+      "class": "MANUAL",
+      "action_or_guidance": "wildcard IAM needs a human-authored least-privilege policy"
+    },
+    {
+      "stage": "checkov-autofixer",
+      "rule": "S3_ENCRYPTION",
+      "address": "aws_s3_bucket.data",
+      "class": "AUTO",
+      "action_or_guidance": "added aws_s3_bucket_server_side_encryption_configuration (AES256)"
+    },
+    {
+      "stage": "checkov-autofixer",
+      "rule": "S3_ENCRYPTION",
+      "address": "aws_s3_bucket.logs",
+      "class": "SKIPPED",
+      "action_or_guidance": "encryption resource already exists"
+    }
+  ],
+  "checks": [],
+  "exit_code": 1,
+  "error": "terraform_autofixer.py exited 1"
+}
