@@ -1,6 +1,6 @@
 --- tests/fixtures/bad/network.tf	2026-11-27 12:44:16.467857999 +0100
-+++ /home/ubuntu/iac-ci/network.tf	2026-11-28 21:25:10.734981404 +0100
-@@ -2,15 +2,17 @@
++++ /home/ubuntu/iac-ci/network.tf	2026-11-30 13:51:58.091270375 +0100
+@@ -2,15 +2,45 @@
    name = "open-egress"
  
    egress {
@@ -10,6 +10,18 @@
 +    from_port   = 443
 +    to_port     = 443
 +    protocol    = "tcp"
++    cidr_blocks = ["0.0.0.0/0"]
++  }
++  egress {
++    from_port   = 53
++    to_port     = 53
++    protocol    = "udp"
++    cidr_blocks = ["0.0.0.0/0"]
++  }
++  egress {
++    from_port   = 123
++    to_port     = 123
++    protocol    = "udp"
      cidr_blocks = ["0.0.0.0/0"]
    }
  }
@@ -20,10 +32,26 @@
 +  ip_protocol       = "tcp"
 +  from_port         = 443
 +  to_port           = 443
++  cidr_ipv4         = "0.0.0.0/0"
++}
++
++resource "aws_vpc_security_group_egress_rule" "all_udp_53" {
++  security_group_id = aws_security_group.open.id
++  ip_protocol       = "udp"
++  from_port         = 53
++  to_port           = 53
++  cidr_ipv4         = "0.0.0.0/0"
++}
++
++resource "aws_vpc_security_group_egress_rule" "all_udp_123" {
++  security_group_id = aws_security_group.open.id
++  ip_protocol       = "udp"
++  from_port         = 123
++  to_port           = 123
    cidr_ipv4         = "0.0.0.0/0"
  }
 --- tests/fixtures/bad/storage.tf	2026-11-27 12:44:16.467857999 +0100
-+++ /home/ubuntu/iac-ci/storage.tf	2026-11-28 21:24:14.452770054 +0100
++++ /home/ubuntu/iac-ci/storage.tf	2026-11-30 13:51:33.923293047 +0100
 @@ -2,6 +2,16 @@
    bucket = "demo-data-bucket-fixture"
  }

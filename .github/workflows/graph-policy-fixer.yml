@@ -95,6 +95,7 @@ jobs:
         run: |
           python scripts/fix_all.py --tf-dir "$RUNNER_TEMP/demo" \
             --findings "$RUNNER_TEMP/checkov.json" --apply \
+            --egress-profile tcp/443,udp/53,udp/123 \
             --report "$RUNNER_TEMP/fix_all_report.json"
 
       - name: Findings must drop after the fix
@@ -102,8 +103,8 @@ jobs:
           bash scripts/make_plan.sh "$RUNNER_TEMP/demo"
           conftest test "$RUNNER_TEMP/demo/plan.json" -p policies -n graph_security -o json > "$RUNNER_TEMP/after.json" || true
           n=$(jq '[.[] | (.failures // []) | length] | add' "$RUNNER_TEMP/after.json")
-          echo "graph_security failures after fix_all: $n (was 6)"
-          test "$n" -lt 6
+          echo "graph_security failures after fix_all: $n (was 6, expected 3)"
+          test "$n" -eq 3
           diff -ru tests/fixtures/bad "$RUNNER_TEMP/demo" -x .terraform -x plan.json -x tfplan > "$RUNNER_TEMP/fix_all.diff" || true
 
       - name: Tracked files untouched

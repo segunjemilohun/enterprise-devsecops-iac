@@ -68,7 +68,8 @@ def env(tmp_path, tmp_path_factory, monkeypatch):
 
 def run(env, *extra):
     args = ["--tf-dir", str(env["work"]), "--autofixer", str(env["fake"]),
-            "--findings", str(env["findings"]), "--report", str(env["report"]), *extra]
+            "--findings", str(env["findings"]), "--report", str(env["report"]),
+            "--egress-profile", "tcp/443", *extra]  # egress is opt-in; a later --egress-profile wins
     rc = fix_all.main(args)
     return rc, json.loads(env["report"].read_text())
 
@@ -132,7 +133,8 @@ def test_duplicate_addresses_refused_untouched(env):
 
 
 def test_no_findings_skips_stage2_but_graph_stage_runs(env):
-    rc = fix_all.main(["--tf-dir", str(env["work"]), "--report", str(env["report"]), "--apply"])
+    rc = fix_all.main(["--tf-dir", str(env["work"]), "--report", str(env["report"]), "--apply",
+                       "--egress-profile", "tcp/443"])
     rep = json.loads(env["report"].read_text())
     assert rc == 0
     assert [s["status"] for s in rep["stages"] if s["stage"] == "checkov-autofixer"] == ["SKIPPED"]
@@ -148,3 +150,12 @@ def test_appsec_stage_skipped_without_report_and_regex_parses():
     assert fix_all.run_appsec(None)["status"] == "SKIPPED"
     m = fix_all.APPSEC_RE.search("noise\nAuto-fixable findings: 3 | Report-only: 5\n")
     assert (m.group(1), m.group(2)) == ("3", "5")
+
+
+def test_without_egress_profile_open_egress_is_manual_and_untouched(env):
+    before = (env["work"] / "network.tf").read_bytes()
+    rc = fix_all.main(["--tf-dir", str(env["work"]), "--report", str(env["report"]), "--apply"])
+    rep = json.loads(env["report"].read_text())
+    egress = [f for f in rep["findings"] if f["rule"] == "G3-open-egress"]
+    assert rc == 0 and (env["work"] / "network.tf").read_bytes() == before
+    assert [f["class"] for f in egress] == ["MANUAL"] and "--egress-profile" in egress[0]["action_or_guidance"]

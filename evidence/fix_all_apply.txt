@@ -2,4 +2,3 @@
 [OK     ] checkov-autofixer: exit 0
 [OK     ] graph-fixer: 2 edit(s) applied
 findings: 9 (AUTO 3, MANUAL 5) | applied=True rolled_back=False exit=0
-after fix_all failures: 3   (workflow expects < 6)

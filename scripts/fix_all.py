@@ -85,7 +85,8 @@ def main(argv: list[str] | None = None) -> int:
     ap.add_argument("--findings", nargs="*", default=[], help="Checkov/Conftest JSON for terraform_autofixer.py")
     ap.add_argument("--autofixer", type=Path, default=ROOT / "terraform_autofixer.py")
     ap.add_argument("--apply", action="store_true", help="apply (default: dry-run, nothing is written)")
-    ap.add_argument("--egress-profile", default="tcp/443")
+    ap.add_argument("--egress-profile", default=None,
+                    help="REQUIRED to auto-fix open egress (e.g. tcp/443,udp/53,udp/123); otherwise MANUAL")
     ap.add_argument("--admin-cidr", default="10.0.0.0/8")
     ap.add_argument("--kms-key-arn")
     ap.add_argument("--validate-mode", choices=["full", "offline"], default="full")
@@ -110,7 +111,7 @@ def main(argv: list[str] | None = None) -> int:
         return rc
 
     try:
-        profile = g.parse_profile(a.egress_profile)
+        profile = g.parse_profile(a.egress_profile) if a.egress_profile else None
     except ValueError as e:
         report["error"] = str(e)
         return finish(2)

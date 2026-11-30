@@ -56,7 +56,7 @@
       "file": "network.tf",
       "line": 4,
       "class": "AUTO",
-      "action_or_guidance": "Restrict open egress block to tcp/443"
+      "action_or_guidance": "Restrict open egress block. BEFORE: all protocols and ports to the internet. AFTER: only tcp/443, udp/53, udp/123. All other outbound traffic from this group is now BLOCKED (for example DNS udp/53, NTP udp/123 or ICMP, unless listed in --egress-profile)."
     },
     {
       "stage": "graph-fixer",
@@ -65,7 +65,7 @@
       "file": "network.tf",
       "line": 12,
       "class": "AUTO",
-      "action_or_guidance": "Restrict open egress rule to tcp/443"
+      "action_or_guidance": "Restrict open egress rule. BEFORE: all protocols and ports to the internet. AFTER: only tcp/443, udp/53, udp/123. All other outbound traffic from this group is now BLOCKED (for example DNS udp/53, NTP udp/123 or ICMP, unless listed in --egress-profile)."
     },
     {
       "stage": "graph-fixer",

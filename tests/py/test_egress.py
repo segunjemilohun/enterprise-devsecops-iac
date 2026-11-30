@@ -149,8 +149,7 @@ def test_clone_name_collision_is_manual_and_untouched(tmp_path):
 @pytest.mark.parametrize("text", [
     INLINE.replace('"-1"', '"tcp"').replace("from_port   = 0", "from_port   = 443").replace("to_port     = 0", "to_port     = 443"),
     INLINE.replace("0.0.0.0/0", "10.0.0.0/8"),
-    INLINE.replace('["0.0.0.0/0"]', "var.cidrs"),
-    INLINE.replace('["0.0.0.0/0"]', "[var.cidr]"),
+    INLINE.replace('"-1"', '"tcp"').replace("from_port   = 0", "from_port   = 443").replace("to_port     = 0", "to_port     = 443").replace('["0.0.0.0/0"]', "var.cidrs"),
     SGR.replace('"egress"', '"ingress"'),
     VPC.replace('"-1"', '"tcp"'),
     "# " + VPC.replace("\n", "\n# "),
@@ -223,3 +222,46 @@ def test_output_is_terraform_fmt_clean(tmp_path):
     r = subprocess.run(["terraform", "fmt", "-check", "-recursive", "-diff"], cwd=tmp_path,
                        capture_output=True, text=True)
     assert r.returncode == 0, r.stdout + r.stderr
+
+
+# ---------------- review item 4: egress is opt-in ----------------
+@pytest.mark.parametrize("text", [INLINE, VPC, SGR])
+def test_without_a_profile_open_egress_is_manual_and_never_edited(tmp_path, text):
+    p = write(tmp_path, "n.tf", text)
+    before = sha(p)
+    f = plan_fixes(tmp_path)[1]
+    assert [(x.rule, x.cls, x.edits) for x in f] == [("G3-open-egress", "MANUAL", [])]
+    assert "DNS" in f[0].guidance and "--egress-profile" in f[0].guidance and sha(p) == before
+
+
+def test_auto_guidance_states_before_and_after(tmp_path):
+    write(tmp_path, "n.tf", VPC)
+    g = plan_fixes(tmp_path, parse_profile("tcp/443,udp/53"))[1][0].guidance
+    assert "BEFORE" in g and "AFTER: only tcp/443, udp/53" in g and "BLOCKED" in g
+
+
+def test_cli_without_profile_reports_manual_and_changes_nothing(tmp_path, capsys):
+    p = write(tmp_path, "n.tf", INLINE)
+    before = sha(p)
+    assert main(["--tf-dir", str(tmp_path), "--apply"]) == 0
+    out = capsys.readouterr().out
+    assert "[MANUAL] G3-open-egress" in out and sha(p) == before
+
+
+# ---------------- review item 6a: never silent on an unresolvable destination ----------------
+UNRESOLVED = [
+    INLINE.replace('["0.0.0.0/0"]', "var.cidrs"),
+    INLINE.replace('["0.0.0.0/0"]', "[var.cidr]"),
+    INLINE.replace('cidr_blocks = ["0.0.0.0/0"]', 'cidr_blocks = [\n      "0.0.0.0/0",\n    ]'),
+    VPC.replace('"0.0.0.0/0"', "var.cidr"),
+    SGR.replace('["0.0.0.0/0"]', "var.cidrs"),
+]
+
+
+@pytest.mark.parametrize("text", UNRESOLVED)
+def test_unresolvable_destination_with_unrestricted_protocol_is_manual(tmp_path, text):
+    p = write(tmp_path, "n.tf", text)
+    before = sha(p)
+    f = plan_fixes(tmp_path, parse_profile("tcp/443"))[1]
+    assert [(x.rule, x.cls, x.edits) for x in f] == [("G3-open-egress", "MANUAL", [])]
+    assert "resolved" in f[0].guidance and sha(p) == before

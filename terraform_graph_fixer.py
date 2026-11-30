@@ -446,7 +446,19 @@ def find_g1_manual(idx: Index, masked: dict[Path, bytes]) -> list[Finding]:
 
 # ---------------- open-egress fixer (G3) ----------------
 OPEN_CIDRS = {"0.0.0.0/0", "::/0"}
-DEFAULT_PROFILE = (("tcp", 443),)
+OPT_IN_EXAMPLE = "tcp/443,udp/53,udp/123"
+
+
+def _optin_guidance(what: str) -> str:
+    return (f"Unrestricted {what} to the internet (all protocols/ports to 0.0.0.0/0 or ::/0). NOT changed: "
+            "a default allowlist could silently block DNS (udp/53), NTP (udp/123), package mirrors or other "
+            f"outbound traffic. Choose the allowlist explicitly, e.g. --egress-profile {OPT_IN_EXAMPLE}.")
+
+
+def _before_after(what: str, profile) -> str:
+    return (f"Restrict open {what}. BEFORE: all protocols and ports to the internet. "
+            f"AFTER: only {_profile_text(profile)}. All other outbound traffic from this group is now BLOCKED "
+            "(for example DNS udp/53, NTP udp/123 or ICMP, unless listed in --egress-profile).")
 
 
 def parse_profile(text: str) -> tuple[tuple[str, int], ...]:
@@ -499,7 +511,12 @@ def _verdict_sg_like(masked: bytes) -> str | None:
     v4, v6 = _literal(masked, "cidr_blocks"), _literal(masked, "ipv6_cidr_blocks")
     l4, l6 = _str_list(v4), _str_list(v6)
     if (v4 is not None and l4 is None) or (v6 is not None and l6 is None):
-        return None  # not statically resolvable: the plan-time Rego rule decides
+        # Report only when the rule is unrestricted; a variable CIDR on a tcp/443 rule would be noise.
+        proto0 = _str(_literal(masked, "protocol"))
+        if proto0 in ("-1", "all") or _full_range(masked):
+            return ("manual:destination CIDR is a variable or multi-line list that cannot be resolved "
+                    "statically while protocol/ports are unrestricted; check the resolved value")
+        return None
     cidrs = (l4 or []) + (l6 or [])
     if not any(c in OPEN_CIDRS for c in cidrs):
         return None
@@ -515,11 +532,16 @@ def _verdict_sg_like(masked: bytes) -> str | None:
 
 
 def _verdict_vpc(masked: bytes) -> str | None:
-    c4, c6 = _str(_literal(masked, "cidr_ipv4")), _str(_literal(masked, "cidr_ipv6"))
+    raw4, raw6 = _literal(masked, "cidr_ipv4"), _literal(masked, "cidr_ipv6")
+    c4, c6 = _str(raw4), _str(raw6)
+    proto = _str(_literal(masked, "ip_protocol"))
+    unrestricted = proto in ("-1", "all") or _full_range(masked)
+    if (raw4 is not None and c4 is None) or (raw6 is not None and c6 is None):
+        return ("manual:destination CIDR is not a literal while ip_protocol/ports are unrestricted; "
+                "check the resolved value") if unrestricted else None
     if not (c4 in OPEN_CIDRS or c6 in OPEN_CIDRS):
         return None
-    proto = _str(_literal(masked, "ip_protocol"))
-    return "auto" if (proto in ("-1", "all") or _full_range(masked)) else None
+    return "auto" if unrestricted else None
 
 
 def _render(text: bytes, masked: bytes, sets: dict[str, str], anchor: str) -> bytes | None:
@@ -562,7 +584,7 @@ def _profile_text(profile) -> str:
 
 
 def find_open_egress(idx: Index, raw: dict[Path, bytes], masked: dict[Path, bytes],
-                     profile=DEFAULT_PROFILE) -> list[Finding]:
+                     profile=None) -> list[Finding]:
     findings: list[Finding] = []
     for addr, b in sorted(idx.blocks.items()):
         kind = b.labels[0]
@@ -585,6 +607,9 @@ def find_open_egress(idx: Index, raw: dict[Path, bytes], masked: dict[Path, byte
                     why = verdict[7:] if verdict != "auto" else "egress block is not alone on its line"
                     findings.append(Finding(cls="MANUAL", guidance=f"Open egress block: {why}.", **where))
                     continue
+                if profile is None:
+                    findings.append(Finding(cls="MANUAL", guidance=_optin_guidance("egress block"), **where))
+                    continue
                 copies = []
                 for proto, port in profile:
                     copies.append(_render(r[s:e], m[s:e], {
@@ -595,7 +620,7 @@ def find_open_egress(idx: Index, raw: dict[Path, bytes], masked: dict[Path, byte
                     continue
                 text = (eol.encode() + indent).join(copies).decode()
                 findings.append(Finding(
-                    cls="AUTO", guidance=f"Restrict open egress block to {_profile_text(profile)}",
+                    cls="AUTO", guidance=_before_after("egress block", profile),
                     edits=[Edit(b.path, s, e, text)], **where))
         elif kind in ("aws_security_group_rule", "aws_vpc_security_group_egress_rule"):
             text_m = m[b.start : b.end]
@@ -612,6 +637,9 @@ def find_open_egress(idx: Index, raw: dict[Path, bytes], masked: dict[Path, byte
                 continue
             if verdict != "auto":
                 findings.append(Finding(cls="MANUAL", guidance=f"Open egress rule: {verdict[7:]}.", **where))
+                continue
+            if profile is None:
+                findings.append(Finding(cls="MANUAL", guidance=_optin_guidance("egress rule"), **where))
                 continue
             pk = "ip_protocol" if vpc else "protocol"
             name = b.labels[1]
@@ -635,7 +663,7 @@ def find_open_egress(idx: Index, raw: dict[Path, bytes], masked: dict[Path, byte
                 continue
             text = (eol.encode() * 2).join(copies).decode()
             findings.append(Finding(
-                cls="AUTO", guidance=f"Restrict open egress rule to {_profile_text(profile)}",
+                cls="AUTO", guidance=_before_after("egress rule", profile),
                 edits=[Edit(b.path, b.start, b.end, text)], **where))
     return findings
 
@@ -672,7 +700,7 @@ def find_sink_manual(idx: Index, masked: dict[Path, bytes]) -> list[Finding]:
     return findings
 
 
-def plan_fixes(tf_dir: Path, profile=DEFAULT_PROFILE) -> tuple[Index, list[Finding]]:
+def plan_fixes(tf_dir: Path, profile=None) -> tuple[Index, list[Finding]]:
     idx = index_dir(tf_dir)
     files = {p for b in idx.blocks.values() for p in [b.path]}
     raw = {p: p.read_bytes() for p in files}
@@ -779,8 +807,9 @@ def main(argv: list[str] | None = None) -> int:
     mode.add_argument("--apply", action="store_true", help="apply fixes transactionally")
     ap.add_argument("--index", action="store_true", help="list resource addresses and exit")
     ap.add_argument("--report", type=Path, help="write JSON report here")
-    ap.add_argument("--egress-profile", default="tcp/443",
-                    help="allowlist replacing open egress, e.g. tcp/443,udp/53 (default tcp/443)")
+    ap.add_argument("--egress-profile", default=None,
+                    help="REQUIRED to auto-fix open egress: explicit allowlist, e.g. tcp/443,udp/53,udp/123. "
+                         "Without it open egress is reported as MANUAL and nothing is changed.")
     ap.add_argument("--tflint-config", type=Path,
                     help="tflint config (default: ./.tflint.hcl when present)")
     a = ap.parse_args(argv)
@@ -799,7 +828,7 @@ def main(argv: list[str] | None = None) -> int:
         return 0
 
     try:
-        profile = parse_profile(a.egress_profile)
+        profile = parse_profile(a.egress_profile) if a.egress_profile else None
     except ValueError as e:
         print(f"REFUSED {e}")
         return 2
