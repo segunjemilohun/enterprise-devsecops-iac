@@ -159,3 +159,17 @@ def test_without_egress_profile_open_egress_is_manual_and_untouched(env):
     egress = [f for f in rep["findings"] if f["rule"] == "G3-open-egress"]
     assert rc == 0 and (env["work"] / "network.tf").read_bytes() == before
     assert [f["class"] for f in egress] == ["MANUAL"] and "--egress-profile" in egress[0]["action_or_guidance"]
+
+
+def test_appsec_stage_captures_counts_and_diff_excerpt(monkeypatch, tmp_path):
+    report = tmp_path / "semgrep.json"
+    report.write_text("{}")
+    out = "Auto-fixable findings: 2 | Report-only: 3\n--- a/app/x.py\n+++ b/app/x.py\n-md5\n+sha256\n"
+
+    class Done:
+        returncode, stdout, stderr = 0, out, ""
+
+    monkeypatch.setattr(fix_all.subprocess, "run", lambda *a, **k: Done())
+    st = fix_all.run_appsec(report)
+    assert (st["status"], st["auto_fixable"], st["report_only"]) == ("OK", 2, 3)
+    assert "+sha256" in st["excerpt"] and "no local edit to roll back" in st["detail"]

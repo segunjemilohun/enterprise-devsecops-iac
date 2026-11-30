@@ -45,7 +45,9 @@ def run_appsec(report: Path | None) -> dict:
         return {"stage": "appsec", "status": "FAIL", "detail": (r.stdout + r.stderr).strip()[-500:]}
     return {"stage": "appsec", "status": "OK", "auto_fixable": int(m.group(1)),
             "report_only": int(m.group(2)),
-            "detail": "dry-run only: AppSec fixes are delivered as a separate PR"}
+            "detail": (f"{m.group(1)} auto-fixable, {m.group(2)} report-only (dry-run: AppSec fixes are "
+                       "delivered as a separate PR through the GitHub API, so there is no local edit to roll back)"),
+            "excerpt": "\n".join(r.stdout.strip().splitlines()[:40])}
 
 
 def run_findings_autofixer(a, tf_dir: Path, summary: Path) -> tuple[int, dict]:
