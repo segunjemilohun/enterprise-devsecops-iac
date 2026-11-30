@@ -1,0 +1,88 @@
+=== run 46186992766: IaC Security Pipeline
+-- job: IaC Security Checks [failure]
+   success	Set up job
+   success	Pull ghcr.io/bridgecrewio/checkov:3.4.11
+   success	Checkout repository
+   success	Set up Python for Threat Modeling
+   success	Install PyTM and Graphviz
+   success	Generate PyTM Threat Model
+   success	Validate PyTM Threat Report
+   success	Upload PyTM Security Evidence
+   success	Setup Terraform
+   success	Terraform Format Check
+   success	Terraform Init
+   success	Terraform Validate
+   success	Gitleaks Secret Scan
+   success	Checkov Terraform Scan
+   success	Install Phase 4 Security Scanners
+   success	Run Semgrep Terraform Scan
+   success	Run Semgrep AppSec Scan (Phase 6)
+   success	Validate Phase 6 AppSec SARIF
+   success	Phase 6 High/Critical Severity Gate
+   failure	Phase 5 Critical Checkov Gate
+   skipped	Phase 5 Negative Security Gate Tests
+   skipped	Run Checkov Repository Scan
+   skipped	Validate Phase 4 SARIF Reports
+   success	Upload Phase 4 SARIF Artifacts
+   success	Upload Semgrep to GitHub Code Scanning
+   failure	Upload Checkov to GitHub Code Scanning
+   success	Upload Phase 6 AppSec SARIF Artifact
+   success	Upload AppSec Semgrep to GitHub Code Scanning
+   skipped	Install Conftest
+   skipped	Install OPA CLI
+   skipped	OPA Policy Enforcement
+   skipped	Phase 4 Real AWS Plan Policy Gate
+   skipped	Security Pipeline Summary
+   success	Post Upload AppSec Semgrep to GitHub Code Scanning
+   success	Post Upload Checkov to GitHub Code Scanning
+   success	Post Upload Semgrep to GitHub Code Scanning
+   skipped	Post Set up Python for Threat Modeling
+   success	Post Checkout repository
+   success	Complete job
+=== run 46186992761: iac-security
+-- job: gates [failure]
+   success	Set up job
+   success	Run actions/checkout@v4
+   success	Run hashicorp/setup-terraform@v3
+   success	Run actions/setup-python@v5
+   success	Install tools
+   success	Gate 1 - fixer unit tests
+   success	Gate 2 - Rego check and tests
+   success	Gate 3 - terraform fmt and validate
+   failure	Gate 4 - Checkov (blocking, scoped to remediated checks)
+   skipped	Checkov IAM (advisory)
+   skipped	Gate 5 - OPA/Conftest on plan
+   skipped	Post Run actions/setup-python@v5
+   success	Post Run actions/checkout@v4
+   success	Complete job
+=== run 46186993098: graph-policy-fixer
+-- job: OPA, pytest, tflint, fixture expectations [success]
+   success	Set up job
+   success	Run actions/checkout@v4
+   success	Run actions/setup-python@v5
+   success	Run hashicorp/setup-terraform@v3
+   success	Run terraform-linters/setup-tflint@v4
+   success	Install OPA and Conftest (pinned)
+   success	Rego check and unit tests
+   success	pytest (scanner, fixers, rollback, orchestrator)
+   success	tflint gate on the fixture (local .tflint.hcl)
+   success	Fixture MUST fail graph_security exactly as documented
+   success	Post Run actions/setup-python@v5
+   success	Post Run actions/checkout@v4
+   success	Complete job
+-- job: --mode all end to end on a COPY of the fixture [success]
+   success	Set up job
+   success	Run actions/checkout@v4
+   success	Run actions/setup-python@v5
+   success	Run hashicorp/setup-terraform@v3
+   success	Run terraform-linters/setup-tflint@v4
+   success	Install tools
+   success	Copy fixture (tracked files are never modified)
+   success	Scan the copy (Checkov findings feed the PR
+   success	fix_all --apply (autofixer then graph fixer, one rollback boundary)
+   success	Findings must drop after the fix
+   success	Tracked files untouched
+   success	Run actions/upload-artifact@v4
+   success	Post Run actions/setup-python@v5
+   success	Post Run actions/checkout@v4
+   success	Complete job

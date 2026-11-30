@@ -132,6 +132,8 @@ jobs:
           semgrep scan \
             --config p/terraform \
             --include '*.tf' \
+            --exclude tests/fixtures \
+            --exclude terraform/fixture \
             --sarif \
             --sarif-output reports/phase4/sast/semgrep.sarif \
             --metrics=off \
@@ -187,6 +189,8 @@ jobs:
             --directory . \
             --skip-path terraform-policy-test/aws-real-plan \
             --skip-path tests/phase5/critical-gate \
+            --skip-path tests/fixtures \
+            --skip-path terraform/fixture \
             --framework terraform \
             --output sarif \
             --output-file-path reports/phase4/sast/checkov \
