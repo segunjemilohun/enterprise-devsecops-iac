@@ -20,6 +20,8 @@ def remediate(args):
         cmd += ["--kms-key-arn", args.kms_key_arn]
     for f in args.iac_findings:
         cmd += ["--findings", f]
+    if getattr(args, "dry_run", False):
+        cmd.append("--dry-run")  # D24: --dry-run used to reach only the AppSec leg
     rc = subprocess.run(cmd).returncode
     return rc, json.loads(Path(summary_path).read_text())
 
@@ -56,6 +58,10 @@ def run_iac(args, base):
     files = summary["files_changed"]
     if not files:
         print("No auto-fixable IaC changes, so no PR is created.")
+        return
+    if getattr(args, "dry_run", False):
+        print(f"[dry-run] would change: {', '.join(files)}. "
+              "No branch, commit, push or PR was created.")
         return
     stamp = datetime.datetime.now(datetime.timezone.utc).strftime("%Y%m%d%H%M%S")
     branch = f"security/iac-autofix-{stamp}"

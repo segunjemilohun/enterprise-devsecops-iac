@@ -1,0 +1,9 @@
+-    cidr_blocks = ["0.0.0.0/0"]
++    cidr_blocks = ["10.0.0.0/8"]
+   }
+ 
+   ingress {
+[dry-run] would change: terraform/fixture/main.tf. No branch, commit, push or PR was created.
+no new branch
+HEAD unchanged
+terraform/ untouched
