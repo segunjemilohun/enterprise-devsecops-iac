@@ -48,7 +48,7 @@ jobs:
 
       - name: pytest (scanner, fixers, rollback, orchestrator)
         run: |
-          pip install pytest
+          pip install pytest PyYAML
           pytest -q
 
       - name: tflint gate on the fixture (local .tflint.hcl)

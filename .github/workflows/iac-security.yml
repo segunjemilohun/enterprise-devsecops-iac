@@ -11,7 +11,7 @@ jobs:
   gates:
     runs-on: ubuntu-latest
     env:
-      TF_DIR: terraform/fixture
+      TF_DIR: terraform-policy-test/aws-secure-plan
       CONFTEST_VERSION: "0.69.0"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
