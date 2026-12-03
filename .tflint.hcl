@@ -1,5 +1,5 @@
 # Local tflint config. The bundled terraform ruleset needs no network access.
-# The AWS ruleset is added in the CI step, pinned to an exact release.
+# Only the built-in Terraform ruleset is enabled; the AWS ruleset is not configured.
 config {
   call_module_type = "local"
 }
