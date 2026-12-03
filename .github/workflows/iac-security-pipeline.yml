@@ -7,21 +7,21 @@ on:
       - main
       - phase6-appsec-semgrep
 
-permissions:
-  contents: read
-  security-events: write
-
 jobs:
   iac-security:
     name: IaC Security Checks
     runs-on: ubuntu-latest
+
+    permissions:
+      contents: read
+      security-events: write
 
     steps:
       # --------------------------------------------------
       # 1. Checkout repository
       # --------------------------------------------------
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           fetch-depth: 0
 
@@ -29,7 +29,7 @@ jobs:
       # 2. Setup Terraform
       # --------------------------------------------------
       - name: Set up Python for Threat Modeling
-        uses: actions/setup-python@v5
+        uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
         with:
           python-version: '3.10'
 
@@ -66,7 +66,7 @@ jobs:
 
       - name: Upload PyTM Security Evidence
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: phase4-pytm-threat-model
           path: reports/phase4/
@@ -74,7 +74,7 @@ jobs:
           retention-days: 30
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v3
+        uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
         with:
           terraform_version: "1.16.0"
           terraform_wrapper: false
@@ -104,7 +104,7 @@ jobs:
       # 6. Gitleaks Secret Scanning
       # --------------------------------------------------
       - name: Gitleaks Secret Scan
-        uses: gitleaks/gitleaks-action@v2
+        uses: gitleaks/gitleaks-action@ff98106e4c7b2bc287b24eaf42907196329070c7 # v2
         env:
           GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
 
@@ -112,11 +112,12 @@ jobs:
       # 7. Checkov IaC Security Scan
       # --------------------------------------------------
       - name: Checkov Terraform Scan
-        uses: bridgecrewio/checkov-action@master
+        uses: bridgecrewio/checkov-action@fbad74212186c2f7e34d7c9ca11520926da12d14 # master
         with:
           directory: terraform
           framework: terraform
           quiet: false
+          skip_path: terraform/fixture   # deliberately insecure autofix test data
 
       # --------------------------------------------------
       # Phase 4: Semgrep and Checkov SARIF Integration
@@ -131,6 +132,8 @@ jobs:
           semgrep scan \
             --config p/terraform \
             --include '*.tf' \
+            --exclude tests/fixtures \
+            --exclude terraform/fixture \
             --sarif \
             --sarif-output reports/phase4/sast/semgrep.sarif \
             --metrics=off \
@@ -186,6 +189,8 @@ jobs:
             --directory . \
             --skip-path terraform-policy-test/aws-real-plan \
             --skip-path tests/phase5/critical-gate \
+            --skip-path tests/fixtures \
+            --skip-path terraform/fixture \
             --framework terraform \
             --output sarif \
             --output-file-path reports/phase4/sast/checkov \
@@ -211,7 +216,7 @@ jobs:
 
       - name: Upload Phase 4 SARIF Artifacts
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: phase4-sast-sarif
           path: |
@@ -222,21 +227,21 @@ jobs:
 
       - name: Upload Semgrep to GitHub Code Scanning
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
         with:
           sarif_file: reports/phase4/sast/semgrep.sarif
           category: phase4-semgrep
 
       - name: Upload Checkov to GitHub Code Scanning
         if: always()
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
         with:
           sarif_file: reports/phase4/sast/checkov/results_sarif.sarif
           category: phase4-checkov
 
       - name: Upload Phase 6 AppSec SARIF Artifact
         if: always()
-        uses: actions/upload-artifact@v4
+        uses: actions/upload-artifact@ea165f8d65b6e75b540449e92b4886f43607fa02 # v4
         with:
           name: phase6-semgrep-appsec-sarif
           path: reports/phase6/semgrep-appsec.sarif
@@ -245,7 +250,7 @@ jobs:
 
       - name: Upload AppSec Semgrep to GitHub Code Scanning
         if: always() && hashFiles('reports/phase6/semgrep-appsec.sarif') != ''
-        uses: github/codeql-action/upload-sarif@v3
+        uses: github/codeql-action/upload-sarif@74c1aea9df7c0f02e9b7bfe4a8935abf2e5e3aa6 # v3
         with:
           sarif_file: reports/phase6/semgrep-appsec.sarif
           category: phase6-semgrep-appsec

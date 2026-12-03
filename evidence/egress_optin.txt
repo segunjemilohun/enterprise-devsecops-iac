@@ -1,0 +1,8 @@
+### 1) NO --egress-profile: open egress is MANUAL, nothing is changed
+[MANUAL] G3-open-egress aws_security_group.open (network.tf:4): Unrestricted egress block to the internet (all protocols/ports to 0.0.0.0/0 or ::/0). NOT changed: a default allowlist could silently block DNS (udp/53), NTP (udp/123), package mirrors or other ou
+[MANUAL] G3-open-egress aws_vpc_security_group_egress_rule.all (network.tf:12): Unrestricted egress rule to the internet (all protocols/ports to 0.0.0.0/0 or ::/0). NOT changed: a default allowlist could silently block DNS (udp/53), NTP (udp/123), package mirr
+network.tf byte-identical to the fixture
+
+### 2) WITH --egress-profile tcp/443,udp/53,udp/123: the finding states BEFORE and AFTER
+[AUTO] G3-open-egress aws_security_group.open (network.tf:4): Restrict open egress block. BEFORE: all protocols and ports to the internet. AFTER: only tcp/443, udp/53, udp/123. All other outbound traffic from this group is now BLOCKED (for example DNS udp/53, NTP udp/123 or ICMP, unless listed in --egress-profile).
+[AUTO] G3-open-egress aws_vpc_security_group_egress_rule.all (network.tf:12): Restrict open egress rule. BEFORE: all protocols and ports to the internet. AFTER: only tcp/443, udp/53, udp/123. All other outbound traffic from this group is now BLOCKED (for example DNS udp/53, NTP udp/123 or ICMP, unless listed in --egress-profile)

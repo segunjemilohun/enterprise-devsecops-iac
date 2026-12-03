@@ -1,0 +1,64 @@
+name: iac-security
+on:
+  pull_request:
+    paths: ["terraform/**", "policies/**", "terraform_autofixer.py", "tests/**"]
+  push:
+    branches: [main]
+permissions:
+  contents: read
+
+jobs:
+  gates:
+    runs-on: ubuntu-latest
+    env:
+      TF_DIR: terraform-policy-test/aws-secure-plan
+      CONFTEST_VERSION: "0.69.0"
+      AWS_ACCESS_KEY_ID: "ci-test"
+      AWS_SECRET_ACCESS_KEY: "ci-test-secret"
+      AWS_DEFAULT_REGION: "us-east-1"
+      AWS_EC2_METADATA_DISABLED: "true"
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+      - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
+      - uses: actions/setup-python@a26af69be951a213d495a4c3e4e4022e16d87065 # v5
+        with: { python-version: "3.12" }
+
+      - name: Install tools
+        run: |
+          pip install checkov pytest PyYAML
+          curl -sL https://github.com/open-policy-agent/opa/releases/latest/download/opa_linux_amd64_static -o opa
+          chmod +x opa && sudo mv opa /usr/local/bin/
+          curl -sL "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" | tar xz conftest
+          sudo mv conftest /usr/local/bin/
+
+      - name: Gate 1 - fixer unit tests
+        run: pytest -q
+
+      - name: Gate 2 - Rego check and tests
+        run: |
+          opa check policies/ --strict
+          opa test policies/ -v
+
+      - name: Gate 3 - terraform fmt and validate
+        run: |
+          terraform fmt -check -recursive terraform/
+          terraform -chdir=$TF_DIR init -backend=false -input=false
+          terraform -chdir=$TF_DIR validate
+
+      # CKV_AWS_19 passes by default on current Checkov (S3 SSE-S3 is automatic);
+      # CKV_AWS_145 is the check that flags a bucket without KMS default encryption.
+      - name: Gate 4 - Checkov (blocking, scoped to remediated checks)
+        run: |
+          checkov -d $TF_DIR --framework terraform --compact \
+            --check CKV_AWS_19,CKV_AWS_24,CKV_AWS_25,CKV_AWS_145
+
+      - name: Checkov IAM (advisory)
+        run: |
+          checkov -d $TF_DIR --framework terraform --compact --soft-fail \
+            --check CKV_AWS_63,CKV_AWS_355
+
+      - name: Gate 5 - OPA/Conftest on plan
+        run: |
+          terraform -chdir=$TF_DIR plan -input=false -out=tfplan
+          terraform -chdir=$TF_DIR show -json tfplan > plan.json
+          conftest test plan.json -p policies -n cloud_security
