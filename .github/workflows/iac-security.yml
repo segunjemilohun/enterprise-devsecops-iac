@@ -13,6 +13,10 @@ jobs:
     env:
       TF_DIR: terraform-policy-test/aws-secure-plan
       CONFTEST_VERSION: "0.69.0"
+      AWS_ACCESS_KEY_ID: "ci-test"
+      AWS_SECRET_ACCESS_KEY: "ci-test-secret"
+      AWS_DEFAULT_REGION: "us-east-1"
+      AWS_EC2_METADATA_DISABLED: "true"
     steps:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
       - uses: hashicorp/setup-terraform@b9cd54a3c349d3f38e8881555d616ced269862dd # v3
