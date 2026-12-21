@@ -9,27 +9,128 @@ rc_of(type, name, after) := {
 	"change": {"after": after, "after_unknown": {}},
 }
 
+
 companion_cfg(type, name, bucket) := {
-	"address": sprintf("%s.%s", [type, name]),
-	"type": type,
-	"expressions": {"bucket": {"references": [
-		sprintf("aws_s3_bucket.%s.id", [bucket]),
-		sprintf("aws_s3_bucket.%s", [bucket]),
-	]}},
+    "address": sprintf("%s.%s", [type, name]),
+    "type": type,
+    "expressions": {
+        "bucket": {
+            "references": [
+                sprintf("aws_s3_bucket.%s.id", [bucket]),
+                sprintf("aws_s3_bucket.%s", [bucket]),
+            ],
+        },
+    },
 }
+
+sse_cfg(bucket) := {
+    "address": sprintf("aws_s3_bucket_server_side_encryption_configuration.%s", [bucket]),
+    "type": "aws_s3_bucket_server_side_encryption_configuration",
+    "expressions": {
+        "bucket": {
+            "references": [
+                sprintf("aws_s3_bucket.%s.id", [bucket]),
+                sprintf("aws_s3_bucket.%s", [bucket]),
+            ],
+        },
+        "rule": [{
+            "apply_server_side_encryption_by_default": [{
+                "sse_algorithm": {"constant_value": "AES256"},
+            }],
+        }],
+    },
+}
+
+
+sse_kms_cfg(bucket) := {
+    "address": sprintf("aws_s3_bucket_server_side_encryption_configuration.%s", [bucket]),
+    "type": "aws_s3_bucket_server_side_encryption_configuration",
+    "expressions": {
+        "bucket": {
+            "references": [
+                sprintf("aws_s3_bucket.%s.id", [bucket]),
+                sprintf("aws_s3_bucket.%s", [bucket]),
+            ],
+        },
+        "rule": [{
+            "apply_server_side_encryption_by_default": [{
+                "sse_algorithm": {"constant_value": "aws:kms"},
+                "kms_master_key_id": {
+                    "references": [
+                        "aws_kms_key.secure.arn",
+                        "aws_kms_key.secure",
+                    ],
+                },
+            }],
+        }],
+    },
+}
+
+sse_missing_algorithm_cfg(bucket) := {
+    "address": sprintf("aws_s3_bucket_server_side_encryption_configuration.%s", [bucket]),
+    "type": "aws_s3_bucket_server_side_encryption_configuration",
+    "expressions": {
+        "bucket": {
+            "references": [
+                sprintf("aws_s3_bucket.%s.id", [bucket]),
+                sprintf("aws_s3_bucket.%s", [bucket]),
+            ],
+        },
+        "rule": [{
+            "apply_server_side_encryption_by_default": [{}],
+        }],
+    },
+}
+
+sse_unsupported_cfg(bucket) := {
+    "address": sprintf("aws_s3_bucket_server_side_encryption_configuration.%s", [bucket]),
+    "type": "aws_s3_bucket_server_side_encryption_configuration",
+    "expressions": {
+        "bucket": {
+            "references": [
+                sprintf("aws_s3_bucket.%s.id", [bucket]),
+                sprintf("aws_s3_bucket.%s", [bucket]),
+            ],
+        },
+        "rule": [{
+            "apply_server_side_encryption_by_default": [{
+                "sse_algorithm": {"constant_value": "AES128"},
+            }],
+        }],
+    },
+}
+
+sse_kms_without_key_cfg(bucket) := {
+    "address": sprintf("aws_s3_bucket_server_side_encryption_configuration.%s", [bucket]),
+    "type": "aws_s3_bucket_server_side_encryption_configuration",
+    "expressions": {
+        "bucket": {
+            "references": [
+                sprintf("aws_s3_bucket.%s.id", [bucket]),
+                sprintf("aws_s3_bucket.%s", [bucket]),
+            ],
+        },
+        "rule": [{
+            "apply_server_side_encryption_by_default": [{
+                "sse_algorithm": {"constant_value": "aws:kms"},
+            }],
+        }],
+    },
+}
+
 
 g2_plan(rcs, cfgs) := {
 	"resource_changes": rcs,
 	"configuration": {"root_module": {"resources": cfgs}},
 }
 
-sse_cfg(bucket) := companion_cfg("aws_s3_bucket_server_side_encryption_configuration", bucket, bucket)
-
 log_cfg(bucket) := companion_cfg("aws_s3_bucket_logging", bucket, bucket)
 
 g2_denies(p) := {m | some m in graph_security.deny with input as p; startswith(m, "G2:")}
 
 g2_warns(p) := {m | some m in graph_security.warn with input as p; startswith(m, "G2:")}
+
+
 
 # ---------- positives ----------
 test_g2_bucket_without_sse_flagged if {
@@ -155,4 +256,102 @@ test_g2_unrelated_target_does_not_exempt if {
 		[logging],
 	)
 	count(g2_warns(p)) == 1
+}
+
+# ---------- S3 encryption algorithm regression tests ----------
+
+test_g2_s3_aes256_encryption_allowed if {
+    p := g2_plan(
+        [rc_of("aws_s3_bucket", "b", {})],
+        [sse_cfg("b")],
+    )
+    count(g2_denies(p)) == 0
+}
+
+test_g2_s3_kms_with_key_reference_allowed if {
+    p := g2_plan(
+        [rc_of("aws_s3_bucket", "b", {})],
+        [sse_kms_cfg("b")],
+    )
+    count(g2_denies(p)) == 0
+}
+
+test_g2_s3_missing_algorithm_denied if {
+    p := g2_plan(
+        [rc_of("aws_s3_bucket", "b", {})],
+        [sse_missing_algorithm_cfg("b")],
+    )
+    count(g2_denies(p)) == 1
+}
+
+test_g2_s3_unsupported_algorithm_denied if {
+    p := g2_plan(
+        [rc_of("aws_s3_bucket", "b", {})],
+        [sse_unsupported_cfg("b")],
+    )
+    count(g2_denies(p)) == 1
+}
+
+test_g2_s3_kms_without_key_reference_denied if {
+    p := g2_plan(
+        [rc_of("aws_s3_bucket", "b", {})],
+        [sse_kms_without_key_cfg("b")],
+    )
+    count(g2_denies(p)) == 1
+}
+
+# D49: nested-module S3 encryption relationship must be recognized.
+
+test_g2_nested_module_s3_aes256_encryption_allowed if {
+    bucket := {
+        "address": "module.storage.aws_s3_bucket.data",
+        "mode": "managed",
+        "type": "aws_s3_bucket",
+        "name": "data",
+    }
+
+    encryption := {
+        "address": "module.storage.aws_s3_bucket_server_side_encryption_configuration.data",
+        "mode": "managed",
+        "type": "aws_s3_bucket_server_side_encryption_configuration",
+        "name": "data",
+        "expressions": {
+            "bucket": {
+                "references": [
+                    "module.storage.aws_s3_bucket.data.id",
+                    "module.storage.aws_s3_bucket.data",
+                ],
+            },
+            "rule": [{
+                "apply_server_side_encryption_by_default": [{
+                    "sse_algorithm": {"constant_value": "AES256"},
+                }],
+            }],
+        },
+    }
+
+    p := {
+        "resource_changes": [{
+            "address": "module.storage.aws_s3_bucket.data",
+            "mode": "managed",
+            "type": "aws_s3_bucket",
+            "name": "data",
+            "change": {
+                "actions": ["create"],
+                "after": {},
+                "after_unknown": {},
+            },
+        }],
+        "configuration": {
+            "root_module": {
+                "resources": [],
+                "child_modules": [{
+                    "address": "module.storage",
+                    "resources": [bucket, encryption],
+                }],
+            },
+        },
+    }
+
+    count(g2_denies(p)) == 0
 }

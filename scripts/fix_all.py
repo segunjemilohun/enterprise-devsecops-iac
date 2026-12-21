@@ -67,18 +67,34 @@ def run_findings_autofixer(a, tf_dir: Path, summary: Path) -> tuple[int, dict]:
 
 
 def _changed(tf_dir: Path, snap: dict) -> bool:
-    now = {p: p.read_bytes() for p in tf_dir.glob("*.tf")}
-    if set(now) != {p for p in snap if p.suffix == ".tf"}:
+    now = {p: p.read_bytes() for p in tf_dir.rglob("*.tf")}
+    original = {p for p in snap if p.suffix == ".tf"}
+
+    if set(now) != original:
         return True
+
     return any(snap[p][0] != now[p] for p in now)
 
-
 def rollback_all(tf_dir: Path, snap: dict, paths: set) -> None:
-    g._restore(snap, paths)
-    for p in tf_dir.glob("*.tf"):
-        if p not in snap:
-            p.unlink()  # created by a stage
+    errors = []
 
+    try:
+        g._restore(snap, paths)
+    except Exception as e:
+        errors.append(
+            f"snapshot restoration failed: {type(e).__name__}: {e}"
+        )
+
+    # Remove Terraform files created by either remediation stage.
+    for p in sorted(tf_dir.rglob("*.tf"), reverse=True):
+        if p not in snap:
+            try:
+                p.unlink()
+            except OSError as e:
+                errors.append(f"could not remove {p}: {e}")
+
+    if errors:
+        raise RuntimeError("; ".join(errors))
 
 def main(argv: list[str] | None = None) -> int:
     ap = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
@@ -127,7 +143,9 @@ def main(argv: list[str] | None = None) -> int:
     if stage["status"] == "FAIL":
         return finish(1)
 
-    snap, paths = g._snapshot(tf_dir, [])
+    # Stage 2 discovers Terraform files recursively. Snapshot the same scope
+    # so Stage 2 and Stage 3 share one rollback boundary.
+    snap, paths = g._snapshot(tf_dir, tf_dir.rglob("*.tf"))
     try:
         if a.findings:
             with tempfile.TemporaryDirectory() as td:
@@ -163,12 +181,36 @@ def main(argv: list[str] | None = None) -> int:
             report["applied"] = True
         report["stages"].append({"stage": "graph-fixer", "status": "OK",
                                  "detail": f"{len(edits)} edit(s) {'applied' if a.apply else 'planned'}"})
-    except (StageFailed, g.CheckFailed, g.EditError, OSError) as e:
-        rollback_all(tf_dir, snap, paths)
-        report["rolled_back"], report["applied"], report["error"] = True, False, str(e)
+    except Exception as e:
+        report["applied"] = False
+
+        try:
+            rollback_all(tf_dir, snap, paths)
+        except Exception as rollback_error:
+            report["rolled_back"] = False
+            report["error"] = (
+                f"{type(e).__name__}: {e}; "
+                f"rollback failed: {type(rollback_error).__name__}: "
+                f"{rollback_error}"
+            )
+            report["stages"].append({
+                "stage": "rollback",
+                "status": "FAIL",
+                "detail": report["error"],
+            })
+            return finish(1)
+
+        report["rolled_back"] = True
+        report["error"] = f"{type(e).__name__}: {e}"
+
         if isinstance(e, g.CheckFailed):
             report["checks"] = [r.__dict__ for r in e.results]
-        report["stages"].append({"stage": "rollback", "status": "OK", "detail": f"all files restored: {e}"})
+
+        report["stages"].append({
+            "stage": "rollback",
+            "status": "OK",
+            "detail": f"all snapshotted files restored: {e}",
+        })
         return finish(1)
     return finish(0)
 

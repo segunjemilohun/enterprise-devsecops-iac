@@ -62,30 +62,72 @@ def table(rows):
     return "\n".join(out)
 
 
-def analyse(report_path, read_text):
-    """Return (changes, fixed_rows, report_only). changes: {path: (old, new)}."""
-    with open(report_path) as f:
+
+def analyse(report_path, read_text, repo_root=None):
+    """Return (changes, fixed_rows, report_only).
+
+    Finding paths must resolve to regular files inside repo_root.
+    """
+    from pathlib import Path
+
+    root = Path(repo_root or os.getcwd()).resolve()
+
+    with open(report_path, encoding="utf-8") as f:
         data = json.load(f)
-    errs = [e for e in data.get("errors", []) if e.get("level") == "error"]
+
+    errs = [
+        e for e in data.get("errors", [])
+        if e.get("level") == "error"
+    ]
     if errs:
-        sys.exit(f"Report has Semgrep errors, refusing to continue: {errs[0].get('message')}")
+        sys.exit(
+            f"Report has Semgrep errors, refusing to continue: "
+            f"{errs[0].get('message')}"
+        )
 
     by_file, report_only = {}, []
+
     for r in data.get("results", []):
-        if rule_name(r) in FIXERS:
-            by_file.setdefault(r["path"], []).append(r)
-        else:
+        if rule_name(r) not in FIXERS:
             report_only.append(r)
+            continue
+
+        raw_path = Path(r["path"])
+        if raw_path.is_absolute():
+            candidate = raw_path.resolve()
+        else:
+            candidate = (root / raw_path).resolve()
+
+        try:
+            relative_path = candidate.relative_to(root)
+        except ValueError:
+            sys.exit(
+                f"Refusing Semgrep finding outside repository: {r['path']}"
+            )
+
+        if not candidate.is_file():
+            sys.exit(
+                f"Refusing Semgrep finding for missing or non-file path: "
+                f"{r['path']}"
+            )
+
+        by_file.setdefault(relative_path.as_posix(), []).append(r)
 
     changes, fixed_rows = {}, []
+
     for path, items in by_file.items():
         old_text = read_text(path)
         new_text = old_text
+
         for r in items:
-            new_text, ok = apply_fix(new_text, r["start"]["line"], FIXERS[rule_name(r)])
+            new_text, ok = apply_fix(
+                new_text, r["start"]["line"], FIXERS[rule_name(r)]
+            )
             (fixed_rows if ok else report_only).append(r)
+
         if new_text != old_text:
             changes[path] = (old_text, new_text)
+
     return changes, fixed_rows, report_only
 
 

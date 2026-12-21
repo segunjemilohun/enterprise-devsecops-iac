@@ -32,18 +32,27 @@ if mode == "mutate_in_dry_run" or not a.dry_run:
     f = d / "main.tf"
     f.write_text(f.read_text() + "# touched by stage 2\\n")
     (d / "created_by_stage2.tf").write_text("# new file\\n")
-pathlib.Path(a.summary).write_text(json.dumps({"results": [
-    {"rule": "S3_ENCRYPTION", "resource": "aws_s3_bucket.a", "source": "checkov:CKV_AWS_145",
-     "status": "applied", "detail": "fake"},
-    {"rule": "IAM_WILDCARD", "resource": "aws_iam_role_policy.x", "source": "opa",
-     "status": "manual", "detail": "human"}], "files_changed": ["main.tf"], "validated": True}))
+if mode == "bad_summary":
+    pathlib.Path(a.summary).write_text("{invalid json")
+else:
+    pathlib.Path(a.summary).write_text(json.dumps({"results": [
+        {"rule": "S3_ENCRYPTION", "resource": "aws_s3_bucket.a",
+         "source": "checkov:CKV_AWS_145", "status": "applied", "detail": "fake"},
+        {"rule": "IAM_WILDCARD", "resource": "aws_iam_role_policy.x",
+         "source": "opa", "status": "manual", "detail": "human"}
+    ], "files_changed": ["main.tf"], "validated": True}))
 raise SystemExit(1 if mode == "fail" else 0)
 '''
 
 
 def sha_dir(d: Path) -> dict:
     return {p.name: hashlib.sha256(p.read_bytes()).hexdigest() for p in sorted(d.iterdir()) if p.is_file()}
-
+def sha_tree(d: Path) -> dict:
+    return {
+        str(p.relative_to(d)): hashlib.sha256(p.read_bytes()).hexdigest()
+        for p in sorted(d.rglob("*"))
+        if p.is_file()
+    }
 
 @pytest.fixture
 def env(tmp_path, tmp_path_factory, monkeypatch):
@@ -173,3 +182,47 @@ def test_appsec_stage_captures_counts_and_diff_excerpt(monkeypatch, tmp_path):
     st = fix_all.run_appsec(report)
     assert (st["status"], st["auto_fixable"], st["report_only"]) == ("OK", 2, 3)
     assert "+sha256" in st["excerpt"] and "no local edit to roll back" in st["detail"]
+def test_nested_files_restored_after_stage3_failure(env, monkeypatch):
+    nested = env["work"] / "modules" / "child"
+    nested.mkdir(parents=True)
+    (nested / "main.tf").write_text("# original nested file\n")
+
+    before = sha_tree(env["work"])
+
+    monkeypatch.setenv("FAKE_NESTED", "1")
+    monkeypatch.setenv("VAL_RC", "1")
+
+    rc, rep = run(env, "--apply")
+
+    assert rc == 1
+    assert rep["rolled_back"] is True
+    assert sha_tree(env["work"]) == before
+    assert not (nested / "created.tf").exists()
+
+
+def test_malformed_autofixer_summary_triggers_rollback(env, monkeypatch):
+    before = sha_tree(env["work"])
+    monkeypatch.setenv("FAKE_MODE", "bad_summary")
+
+    rc, rep = run(env, "--apply")
+
+    assert rc == 1
+    assert rep["rolled_back"] is True
+    assert sha_tree(env["work"]) == before
+    assert "JSONDecodeError" in rep["error"]
+
+
+def test_unexpected_stage3_exception_rolls_back_stage2(env, monkeypatch):
+    before = sha_tree(env["work"])
+
+    def unexpected_failure(*args, **kwargs):
+        raise RuntimeError("simulated unexpected graph-stage failure")
+
+    monkeypatch.setattr(fix_all.g, "plan_fixes", unexpected_failure)
+
+    rc, rep = run(env, "--apply")
+
+    assert rc == 1
+    assert rep["rolled_back"] is True
+    assert sha_tree(env["work"]) == before
+    assert "simulated unexpected graph-stage failure" in rep["error"]

@@ -1,7 +1,7 @@
 name: iac-security
 on:
   pull_request:
-    paths: ["terraform/**", "policies/**", "terraform_autofixer.py", "tests/**"]
+    paths: ["terraform/**", "policies/**", "terraform_autofixer.py", "tests/**", "terraform-policy-test/phase17-*/**"]
   push:
     branches: [main]
 permissions:
@@ -13,6 +13,7 @@ jobs:
     env:
       TF_DIR: terraform-policy-test/aws-secure-plan
       CONFTEST_VERSION: "0.69.0"
+      OPA_VERSION: "1.9.0"
       AWS_ACCESS_KEY_ID: "ci-test"
       AWS_SECRET_ACCESS_KEY: "ci-test-secret"
       AWS_DEFAULT_REGION: "us-east-1"
@@ -25,10 +26,11 @@ jobs:
 
       - name: Install tools
         run: |
-          pip install checkov pytest PyYAML
-          curl -sL https://github.com/open-policy-agent/opa/releases/latest/download/opa_linux_amd64_static -o opa
+          python -m pip install checkov==3.3.15
+          pip install -r requirements-ci.txt
+          curl -fL --retry 3 "https://openpolicyagent.org/downloads/v${OPA_VERSION}/opa_linux_amd64_static" -o opa
           chmod +x opa && sudo mv opa /usr/local/bin/
-          curl -sL "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" | tar xz conftest
+          curl -fL --retry 3 "https://github.com/open-policy-agent/conftest/releases/download/v${CONFTEST_VERSION}/conftest_${CONFTEST_VERSION}_Linux_x86_64.tar.gz" | tar xz conftest
           sudo mv conftest /usr/local/bin/
 
       - name: Gate 1 - fixer unit tests
@@ -38,6 +40,39 @@ jobs:
         run: |
           opa check policies/ --strict
           opa test policies/ -v
+
+      - name: Gate 2b - Phase 17 security fixture enforcement
+        run: |
+          set -euo pipefail
+
+          check_fixture() {
+            local fixture="$1"
+            local expected="$2"
+            local output count
+
+            output=$(opa eval --format json \
+              --data policies/phase17_security.rego \
+              --input "$fixture" \
+              'data.phase17_security.deny')
+
+            count=$(printf '%s' "$output" |
+              jq -r '.result[0].expressions[0].value | length')
+
+            if [[ "$expected" == "deny" && "$count" -gt 0 ]]; then
+              echo "PASS: $fixture correctly denied ($count finding(s))"
+            elif [[ "$expected" == "pass" && "$count" -eq 0 ]]; then
+              echo "PASS: $fixture correctly passed"
+            else
+              echo "FAIL: $fixture expected=$expected findings=$count"
+              printf '%s\n' "$output" | jq .
+              return 1
+            fi
+          }
+
+          check_fixture terraform-policy-test/phase17-ebs-snapshot/snapshot-public.json deny
+          check_fixture terraform-policy-test/phase17-ebs-snapshot/snapshot-restricted.json pass
+          check_fixture terraform-policy-test/phase17-lambda/lambda-insecure.json deny
+          check_fixture terraform-policy-test/phase17-lambda/lambda-secure.json pass
 
       - name: Gate 3 - terraform fmt and validate
         run: |

@@ -1,0 +1,11 @@
+# Security-sensitive repository areas.
+# Required PR review protection must also be enabled in GitHub settings.
+
+/.github/workflows/       @segunjemilohun
+/.github/CODEOWNERS       @segunjemilohun
+/.checkov.yaml            @segunjemilohun
+/policies/                @segunjemilohun
+/tests/                   @segunjemilohun
+/scripts/                 @segunjemilohun
+/terraform_autofixer.py   @segunjemilohun
+/terraform_graph_fixer.py @segunjemilohun

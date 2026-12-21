@@ -12,6 +12,15 @@ as_array(x) := [x] if not is_array(x)
 
 managed := [rc | some rc in input.resource_changes; rc.mode == "managed"]
 
+
+# All configured resources, including resources nested in child modules.
+configuration_resources contains r if {
+    walk(input.configuration.root_module, [_, node])
+    is_object(node)
+    is_array(node.resources)
+    some r in node.resources
+}
+
 # Config addresses carry no [index], so build the base address from type and name.
 base(rc) := sprintf("%s.%s", [rc.type, rc.name])
 
@@ -171,6 +180,39 @@ deny contains msg if {
 	msg := sprintf("G3: %s allows unrestricted IPv6 egress to the internet (ip_protocol=%v)", [rc.address, rc.change.after.ip_protocol])
 }
 
+# ---------- G4: exposed administrative ingress ----------
+
+admin_ingress_ports := {22, 3389}
+
+dedicated_ingress_open(rc) if {
+    rc.change.after.cidr_ipv4 == "0.0.0.0/0"
+}
+
+dedicated_ingress_open(rc) if {
+    rc.change.after.cidr_ipv6 == "::/0"
+}
+
+dedicated_ingress_admin(rc) if {
+    rc.change.after.ip_protocol == "-1"
+}
+
+dedicated_ingress_admin(rc) if {
+    some p in admin_ingress_ports
+    is_number(rc.change.after.from_port)
+    is_number(rc.change.after.to_port)
+    rc.change.after.from_port <= p
+    p <= rc.change.after.to_port
+}
+
+deny contains msg if {
+    some rc in managed
+    rc.type == "aws_vpc_security_group_ingress_rule"
+    rc.change.actions != ["delete"]
+    dedicated_ingress_open(rc)
+    dedicated_ingress_admin(rc)
+    msg := sprintf("G4: %s exposes administrative ingress to the internet", [rc.address])
+}
+
 # ---------- G2: unencrypted sink / missing audit trail ----------
 
 # True when some companion resource of companion_type references <type>.<name> via attr.
@@ -181,11 +223,38 @@ linked(rc, companion_type, attr) if {
 	ref == base(rc)
 }
 
+
+# True only when the bucket has a supported, fully configured SSE resource.
+sse_configuration_valid(rc) if {
+    some c in configuration_resources
+    c.type == "aws_s3_bucket_server_side_encryption_configuration"
+    some bucket_ref in c.expressions.bucket.references
+    bucket_ref in {rc.address, sprintf("%s.id", [rc.address])}
+
+    some rule in c.expressions.rule
+    some encryption in rule.apply_server_side_encryption_by_default
+    encryption.sse_algorithm.constant_value == "AES256"
+}
+
+sse_configuration_valid(rc) if {
+    some c in configuration_resources
+    c.type == "aws_s3_bucket_server_side_encryption_configuration"
+    some bucket_ref in c.expressions.bucket.references
+    bucket_ref in {rc.address, sprintf("%s.id", [rc.address])}
+
+    some rule in c.expressions.rule
+    some encryption in rule.apply_server_side_encryption_by_default
+    encryption.sse_algorithm.constant_value == "aws:kms"
+
+    is_array(encryption.kms_master_key_id.references)
+    count(encryption.kms_master_key_id.references) > 0
+}
+
 deny contains msg if {
-	some rc in managed
-	rc.type == "aws_s3_bucket"
-	not linked(rc, "aws_s3_bucket_server_side_encryption_configuration", "bucket")
-	msg := sprintf("G2: %s has no server-side encryption configuration", [rc.address])
+    some rc in managed
+    rc.type == "aws_s3_bucket"
+    not sse_configuration_valid(rc)
+    msg := sprintf("G2: %s has missing or invalid server-side encryption configuration", [rc.address])
 }
 
 deny contains msg if {

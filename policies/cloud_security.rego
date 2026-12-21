@@ -73,6 +73,38 @@ deny contains msg if {
 	msg := sprintf("[SG_OPEN_ADMIN] %s: ingress %v-%v open to the internet", [rc.address, rc.change.after.from_port, rc.change.after.to_port])
 }
 
+# ---------- Dedicated security-group ingress rules ----------
+
+dedicated_ingress_open(rc) if {
+    rc.change.after.cidr_ipv4 == "0.0.0.0/0"
+}
+
+dedicated_ingress_open(rc) if {
+    rc.change.after.cidr_ipv6 == "::/0"
+}
+
+dedicated_ingress_admin(rc) if {
+    rc.change.after.ip_protocol == "-1"
+}
+
+dedicated_ingress_admin(rc) if {
+    some p in admin_ports
+    is_number(rc.change.after.from_port)
+    is_number(rc.change.after.to_port)
+    rc.change.after.from_port <= p
+    p <= rc.change.after.to_port
+}
+
+deny contains msg if {
+    some rc in input.resource_changes
+    rc.mode == "managed"
+    rc.type == "aws_vpc_security_group_ingress_rule"
+    rc.change.actions != ["delete"]
+    dedicated_ingress_open(rc)
+    dedicated_ingress_admin(rc)
+    msg := sprintf("[SG_OPEN_ADMIN] %s: dedicated ingress rule exposes administrative access to the internet", [rc.address])
+}
+
 # ---------- Rule 3: IAM least privilege ----------
 iam_policy_types := {
 	"aws_iam_role_policy", "aws_iam_user_policy",
@@ -89,4 +121,76 @@ warn contains msg if {
 	"*" in as_array(stmt.Action)
 	"*" in as_array(stmt.Resource)
 	msg := sprintf("[IAM_WILDCARD] %s: Allow Action:* on Resource:* (needs manual least-privilege rewrite)", [rc.address])
+}
+
+# ---------- Phase 17 Rule 1: Public S3 ACL ----------
+
+public_s3_acl_values := {
+    "public-read",
+    "public-read-write",
+    "authenticated-read",
+}
+
+public_s3_acl(rc) if {
+    rc.type == "aws_s3_bucket"
+    rc.change.after.acl in public_s3_acl_values
+}
+
+public_s3_acl(rc) if {
+    rc.type == "aws_s3_bucket_acl"
+    rc.change.after.acl in public_s3_acl_values
+}
+
+public_s3_acl(rc) if {
+    rc.type == "aws_s3_bucket_acl"
+    some grant in as_array(rc.change.after.access_control_policy.grant)
+    grant.grantee.type == "Group"
+    grant.grantee.uri in {
+        "http://acs.amazonaws.com/groups/global/AllUsers",
+        "http://acs.amazonaws.com/groups/global/AuthenticatedUsers",
+    }
+}
+
+deny contains msg if {
+    some rc in managed
+    public_s3_acl(rc)
+    msg := sprintf("[S3_PUBLIC_ACL] %s: S3 bucket grants public or authenticated-user access", [rc.address])
+}
+
+# ---------- Phase 17 Rule 2: IAM wildcard trust ----------
+
+deny contains msg if {
+    some rc in managed
+    rc.type == "aws_iam_role"
+    doc := json.unmarshal(rc.change.after.assume_role_policy)
+    some stmt in as_array(doc.Statement)
+    stmt.Effect == "Allow"
+    stmt.Principal == "*"
+    msg := sprintf("[IAM_WILDCARD_TRUST] %s: IAM role trusts any principal", [rc.address])
+}
+
+deny contains msg if {
+    some rc in managed
+    rc.type == "aws_iam_role"
+    doc := json.unmarshal(rc.change.after.assume_role_policy)
+    some stmt in as_array(doc.Statement)
+    stmt.Effect == "Allow"
+    stmt.Principal.AWS == "*"
+    msg := sprintf("[IAM_WILDCARD_TRUST] %s: IAM role trusts any AWS principal", [rc.address])
+}
+
+# ---------- Phase 17 Rule 3: Unencrypted RDS snapshots ----------
+
+deny contains msg if {
+    some rc in managed
+    rc.type == "aws_db_snapshot"
+    not rc.change.after.encrypted == true
+    msg := sprintf("[RDS_SNAPSHOT_UNENCRYPTED] %s: RDS snapshot encryption is not enabled", [rc.address])
+}
+
+deny contains msg if {
+    some rc in managed
+    rc.type == "aws_db_cluster_snapshot"
+    not rc.change.after.storage_encrypted == true
+    msg := sprintf("[RDS_SNAPSHOT_UNENCRYPTED] %s: RDS cluster snapshot encryption is not enabled", [rc.address])
 }

@@ -14,7 +14,10 @@ from pathlib import Path
 
 USES = re.compile(r"^(?P<pre>\s*-?\s*uses:\s*)(?P<action>[^\s@]+)@(?P<ref>[^\s#]+)(?P<post>.*)$")
 SHA = re.compile(r"^[0-9a-f]{40}$")
-DEFAULT = [".github/workflows/graph-policy-fixer.yml"]
+DEFAULT = sorted(
+    list(Path(".github/workflows").glob("*.yml"))
+    + list(Path(".github/workflows").glob("*.yaml"))
+)
 
 
 def repo_of(action: str) -> str:

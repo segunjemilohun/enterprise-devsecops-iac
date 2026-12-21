@@ -1,0 +1,59 @@
+PR17 GITLEAKS WORKING-TREE VALIDATION
+2026-12-17T17:29:50+01:00
+===== SCAN =====
+[90m5:30PM[0m [32mINF[0m [1mscanned ~15503443 bytes (15.50 MB) in 13.2s[0m
+[90m5:30PM[0m [33mWRN[0m [1mleaks found: 1[0m
+GITLEAKS_EXIT_CODE=1
+===== REDACTED FINDING METADATA =====
+FINDING_COUNT=1
+{'RuleID': 'enterprise-database-password', 'File': 'terraform/terraform.tfvars', 'StartLine': 15, 'EndLine': 15, 'Fingerprint': 'terraform/terraform.tfvars:enterprise-database-password:15'}
+
+===== HISTORICAL FULL-GIT-HISTORY VALIDATION =====
+
+2026-12-10
+
+Gitleaks version:
+8.30.1
+
+Scope:
+Full Git history using --log-opts="--all".
+95 commits scanned.
+
+Result:
+Exactly one historical finding reproduced.
+Finding identifier: GITLEAKS-01.
+No additional historical findings.
+
+Custom-rule validation:
+Synthetic API-key and database-password tests detected
+their intended dummy secrets.
+Terraform variable reference and short API-key test
+did not trigger.
+
+Configuration:
+Loaded successfully.
+
+Disposition:
+No allowlist added.
+No history rewrite performed.
+Historical finding remains documented in D45
+of evidence/DEFECTS.md.
+
+Separate unresolved local finding:
+GITLEAKS-02, terraform/terraform.tfvars, line 15.
+User clarification (2026-12-21): the password is associated with a database service. Whether that service is AWS RDS or another database service, the credential's origin, and its operational use remain unverified.
+No credential rotation is claimed.
+
+The 2026-12-17 working-tree scan above is retained
+as a separate scan result.
+
+
+PR17 SIGN-OFF DISPOSITION — 2026-12-21
+
+GITLEAKS-01: Historical finding reproduced in the 2026-12-10 full-history scan covering 95 commits. Retained as a documented historical observation.
+
+GITLEAKS-02: Separate working-tree scan on 2026-12-17 reported one enterprise-database-password finding in the ignored, untracked terraform/terraform.tfvars at line 15. User clarification (2026-12-21): the password is associated with a database service. Whether that service is AWS RDS or another database service, the credential's origin, and its operational use remain unverified.
+
+Disposition: Both observations are explicitly deferred as documented residual risks for PR17 sign-off. This disposition is not a clean-scan result and does not claim technical remediation, credential verification, or rotation. No secret value is recorded. No allowlist or history rewrite is introduced. Any necessary credential verification or remediation is a separate authorized follow-up.
+
+Supporting records: D44, D45 and D51 in evidence/DEFECTS.md; this validation file and its original redacted scan metadata.

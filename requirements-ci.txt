@@ -1,0 +1,5 @@
+# Pinned direct dependencies used by CI regression tests.
+pytest==9.1.1
+PyYAML==6.0.3
+
+hypothesis==6.168.5

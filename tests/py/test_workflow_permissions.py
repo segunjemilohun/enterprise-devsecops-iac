@@ -15,7 +15,6 @@ WORKFLOWS_DIR = (
 OIDC_JOBS = {
     "drift-demo.yml": ["drift-demo"],
     "drift-detection.yml": [
-        "bootstrap-state",
         "drift-detection",
     ],
     "drift-remediation.yml": ["drift-remediation"],
@@ -174,7 +173,6 @@ def test_sarif_upload_job_has_required_permissions():
 def test_write_permissions_are_allowlisted():
     allowed = {
         ("drift-demo.yml", "drift-demo", "id-token"),
-        ("drift-detection.yml", "bootstrap-state", "id-token"),
         ("drift-detection.yml", "drift-detection", "id-token"),
         ("drift-remediation.yml", "drift-remediation", "id-token"),
         ("iac-security-pipeline.yml", "iac-security", "security-events"),
@@ -208,3 +206,15 @@ def test_write_permissions_are_allowlisted():
                         f"{path.name}/{job_name}: unauthorized "
                         f"{scope}: write"
                     )
+def test_every_active_workflow_has_read_only_workflow_baseline():
+    """Every active workflow must default to contents: read only."""
+
+    for path in active_workflows():
+        workflow = load_workflow(path)
+
+        assert workflow.get("permissions") == {
+            "contents": "read"
+        }, (
+            f"{path.name}: workflow-level permissions must be "
+            "exactly {{'contents': 'read'}}"
+        )
