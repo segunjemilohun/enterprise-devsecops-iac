@@ -1,0 +1,209 @@
+PR17 LOCAL OPA VALIDATION
+2026-12-17T17:24:11+01:00
+Version: 1.9.0
+Build Commit: c49e670294e45bb3fd76b9e945cf821478a4bbfc
+Build Timestamp: 2025-09-26T08:53:51Z
+Build Hostname:
+Go Version: go1.25.1
+Platform: linux/amd64
+Rego Version: v1
+WebAssembly: unavailable
+===== STRICT POLICY CHECK =====
+STRICT CHECK: PASS
+===== FULL POLICY TEST SUITE =====
+policies/graph_security_g2_test.rego:
+data.graph_security_test.test_g2_bucket_without_sse_flagged: PASS (1.674829ms)
+data.graph_security_test.test_g2_bucket_sse_for_other_bucket_still_flagged: PASS (12.770551ms)
+data.graph_security_test.test_g2_ebs_unencrypted_flagged: PASS (6.468662ms)
+data.graph_security_test.test_g2_db_unencrypted_flagged: PASS (14.013207ms)
+data.graph_security_test.test_g2_secret_without_kms_flagged: PASS (5.111289ms)
+data.graph_security_test.test_g2_dynamodb_without_sse_flagged: PASS (4.281106ms)
+data.graph_security_test.test_g2_bucket_without_logging_warns: PASS (4.939826ms)
+data.graph_security_test.test_g2_db_without_log_exports_warns: PASS (10.92621ms)
+data.graph_security_test.test_g2_bucket_with_sse_and_logging_clean: PASS (8.5219ms)
+data.graph_security_test.test_g2_ebs_encrypted_clean: PASS (1.026417ms)
+data.graph_security_test.test_g2_secret_with_kms_clean: PASS (4.214073ms)
+data.graph_security_test.test_g2_db_encrypted_with_logs_clean: PASS (7.872459ms)
+data.graph_security_test.test_g2_dynamodb_sse_enabled_clean: PASS (3.721822ms)
+data.graph_security_test.test_g2_db_missing_log_exports_field_warns: PASS (2.021142ms)
+data.graph_security_test.test_g2_db_missing_encrypted_field_flagged: PASS (4.677016ms)
+data.graph_security_test.test_g2_unrelated_resource_ignored: PASS (2.875899ms)
+data.graph_security_test.test_g2_db_null_log_exports_warns: PASS (4.933124ms)
+data.graph_security_test.test_g2_unrelated_target_does_not_exempt: PASS (8.308141ms)
+data.graph_security_test.test_g2_s3_aes256_encryption_allowed: PASS (1.777051ms)
+data.graph_security_test.test_g2_s3_kms_with_key_reference_allowed: PASS (2.004187ms)
+data.graph_security_test.test_g2_log_target_bucket_not_warned: PASS (16.475046ms)
+data.graph_security_test.test_g2_s3_unsupported_algorithm_denied: PASS (2.487223ms)
+data.graph_security_test.test_g2_s3_kms_without_key_reference_denied: PASS (1.934941ms)
+data.graph_security_test.test_g2_s3_missing_algorithm_denied: PASS (12.450138ms)
+
+policies/phase17_regression_test.rego:
+data.cloud_security_test.test_dedicated_egress_rule_ipv4_denied: PASS (13.75337ms)
+data.cloud_security_test.test_dedicated_egress_rule_ipv6_denied: PASS (7.159177ms)
+data.cloud_security_test.test_standalone_ssh_ingress_ipv6_denied: PASS (4.547661ms)
+data.cloud_security_test.test_restricted_rdp_ingress_allowed: PASS (3.293038ms)
+data.cloud_security_test.test_missing_cloudtrail_denied: PASS (2.147833ms)
+data.cloud_security_test.test_cloudtrail_present_allowed: PASS (4.952591ms)
+data.cloud_security_test.test_cloudtrail_logging_disabled_denied: PASS (4.323607ms)
+data.cloud_security_test.test_cloudtrail_logging_missing_denied: PASS (1.159263ms)
+data.cloud_security_test.test_kms_rotation_disabled_denied: PASS (3.566519ms)
+data.cloud_security_test.test_cloudtrail_logging_unknown_denied: PASS (6.202326ms)
+data.cloud_security_test.test_kms_rotation_enabled_allowed: PASS (2.654206ms)
+data.cloud_security_test.test_kms_rotation_unknown_denied: PASS (2.347452ms)
+data.cloud_security_test.test_kms_delete_only_ignored: PASS (6.826314ms)
+data.cloud_security_test.test_kms_replacement_with_rotation_disabled_denied: PASS (4.605009ms)
+data.cloud_security_test.test_kms_rotation_missing_denied: PASS (16.642529ms)
+data.cloud_security_test.test_imdsv2_required_tokens_allowed: PASS (4.080233ms)
+data.cloud_security_test.test_imds_metadata_options_missing_denied: PASS (8.889428ms)
+data.cloud_security_test.test_imdsv1_optional_tokens_denied: PASS (18.823649ms)
+data.cloud_security_test.test_imds_unknown_http_endpoint_denied: PASS (24.392636ms)
+data.cloud_security_test.test_imds_unknown_http_tokens_denied: PASS (36.131056ms)
+data.cloud_security_test.test_imds_delete_only_ignored: PASS (1.675281ms)
+data.cloud_security_test.test_imds_unrelated_unknown_metadata_allowed: PASS (30.125093ms)
+data.cloud_security_test.test_imds_replacement_with_v1_denied: PASS (22.422422ms)
+data.cloud_security_test.test_lambda_public_principal_denied: PASS (3.470825ms)
+data.cloud_security_test.test_lambda_wildcard_action_denied: PASS (6.240206ms)
+data.cloud_security_test.test_lambda_unsupported_action_denied: PASS (3.051494ms)
+data.cloud_security_test.test_lambda_service_without_source_denied: PASS (10.499603ms)
+data.cloud_security_test.test_lambda_service_with_source_arn_allowed: PASS (5.412302ms)
+data.cloud_security_test.test_lambda_service_with_source_account_allowed: PASS (2.006011ms)
+data.cloud_security_test.test_lambda_unknown_action_denied: PASS (18.336622ms)
+data.cloud_security_test.test_lambda_service_with_malformed_source_account_denied: PASS (9.70855ms)
+data.cloud_security_test.test_lambda_service_with_wildcard_source_arn_denied: PASS (10.77593ms)
+data.cloud_security_test.test_lambda_service_with_nonnumeric_source_account_denied: PASS (4.750884ms)
+data.cloud_security_test.test_lambda_specific_account_principal_allowed: PASS (4.304564ms)
+data.cloud_security_test.test_lambda_missing_principal_denied: PASS (1.401944ms)
+data.cloud_security_test.test_lambda_unknown_principal_denied: PASS (8.227126ms)
+data.cloud_security_test.test_lambda_unknown_source_arn_denied: PASS (7.190172ms)
+data.cloud_security_test.test_lambda_unknown_source_account_denied: PASS (30.518239ms)
+data.cloud_security_test.test_ebs_snapshot_public_account_denied: PASS (6.26873ms)
+data.cloud_security_test.test_lambda_delete_only_ignored: PASS (16.768187ms)
+data.cloud_security_test.test_ebs_snapshot_missing_account_denied: PASS (3.243764ms)
+data.cloud_security_test.test_ebs_snapshot_specific_account_allowed: PASS (10.036973ms)
+data.cloud_security_test.test_ebs_snapshot_unknown_account_denied: PASS (3.876441ms)
+data.cloud_security_test.test_ebs_snapshot_empty_account_denied: PASS (1.966312ms)
+data.cloud_security_test.test_ebs_snapshot_nonnumeric_account_denied: PASS (1.89638ms)
+data.cloud_security_test.test_ebs_snapshot_delete_only_ignored: PASS (1.451018ms)
+data.cloud_security_test.test_ebs_snapshot_malformed_account_denied: PASS (1.879071ms)
+data.cloud_security_test.test_public_s3_acl_denied: PASS (873.77µs)
+data.cloud_security_test.test_private_s3_acl_allowed: PASS (817.886µs)
+data.cloud_security_test.test_iam_wildcard_trust_denied: PASS (2.473285ms)
+data.cloud_security_test.test_unencrypted_rds_snapshot_denied: PASS (728.24µs)
+data.cloud_security_test.test_iam_service_trust_allowed: PASS (1.104056ms)
+data.cloud_security_test.test_encrypted_rds_snapshot_allowed: PASS (743.097µs)
+data.cloud_security_test.test_open_ssh_ingress_denied: PASS (1.063171ms)
+data.cloud_security_test.test_restricted_ssh_ingress_allowed: PASS (5.545642ms)
+data.cloud_security_test.test_restricted_egress_allowed: PASS (4.237772ms)
+data.cloud_security_test.test_standalone_egress_rule_ipv4_denied: PASS (4.418807ms)
+data.cloud_security_test.test_unrestricted_egress_denied: PASS (7.103837ms)
+data.cloud_security_test.test_standalone_egress_rule_ipv6_denied: PASS (1.413565ms)
+
+policies/cloud_security_hcl_test.rego:
+data.cloud_security_hcl_test.test_iam_scoped_ok: PASS (17.30628ms)
+data.cloud_security_hcl_test.test_bucket_with_sse_resource_passes: PASS (1.775539ms)
+data.cloud_security_hcl_test.test_rdp_open_denied: PASS (1.201673ms)
+data.cloud_security_hcl_test.test_https_open_allowed: PASS (854.4µs)
+data.cloud_security_hcl_test.test_ssh_open_denied: PASS (10.808073ms)
+data.cloud_security_hcl_test.test_iam_wildcard_warns: PASS (8.729797ms)
+data.cloud_security_hcl_test.test_unencrypted_bucket_denied: PASS (25.433662ms)
+
+policies/graph_security_g3_test.rego:
+data.graph_security_test.test_g3_inline_ipv6_flagged: PASS (6.850973ms)
+data.graph_security_test.test_g3_inline_all_protocol_flagged: PASS (29.470653ms)
+data.graph_security_test.test_g3_inline_full_tcp_range_flagged: PASS (4.999129ms)
+data.graph_security_test.test_g3_sg_rule_egress_flagged: PASS (1.208619ms)
+data.graph_security_test.test_g3_vpc_egress_rule_v4_flagged: PASS (1.095701ms)
+data.graph_security_test.test_g3_vpc_egress_rule_v6_flagged: PASS (7.806463ms)
+data.graph_security_test.test_g3_https_only_allowed: PASS (4.981501ms)
+data.graph_security_test.test_g3_vpc_rule_https_safe: PASS (1.71318ms)
+data.graph_security_test.test_g3_ingress_rule_ignored: PASS (2.679278ms)
+data.graph_security_test.test_g3_empty_egress_safe: PASS (2.269697ms)
+data.graph_security_test.test_g3_protocol_word_all_flagged: PASS (11.355831ms)
+data.graph_security_test.test_g3_null_ports_with_tcp_not_flagged: PASS (8.576356ms)
+data.graph_security_test.test_g3_all_protocol_to_private_cidr_safe: PASS (20.518686ms)
+data.graph_security_test.test_g3_dual_stack_single_block_collapses_to_one_message: PASS (4.643204ms)
+
+policies/graph_security_test.rego:
+data.graph_security_test.test_g1_single_policy_pair_flagged: PASS (39.548848ms)
+data.graph_security_test.test_g1_cross_policy_same_role_flagged: PASS (38.880144ms)
+data.graph_security_test.test_g1_wildcard_actions_flagged: PASS (22.503942ms)
+data.graph_security_test.test_g1_full_admin_star_flagged: PASS (9.121577ms)
+data.graph_security_test.test_g1_attachment_path_flagged: PASS (48.755006ms)
+data.graph_security_test.test_g1_passrole_only_safe: PASS (26.307048ms)
+data.graph_security_test.test_g1_split_across_different_roles_safe: PASS (52.747109ms)
+data.graph_security_test.test_g1_deny_effect_ignored: PASS (11.369288ms)
+data.graph_security_test.test_g1_passed_to_service_condition_downgrades: PASS (2.829349ms)
+data.graph_security_test.test_g1_scoped_passrole_arn_safe: PASS (57.499162ms)
+data.graph_security_test.test_g1_notaction_warns: PASS (24.017714ms)
+data.graph_security_test.test_g1_unknown_policy_warns_not_silent: PASS (6.558873ms)
+
+policies/cloud_security_test.rego:
+data.cloud_security_test.test_bucket_with_sse_resource_passes: PASS (829.022µs)
+data.cloud_security_test.test_ssh_open_denied: PASS (827.987µs)
+data.cloud_security_test.test_unencrypted_bucket_denied: PASS (6.07942ms)
+data.cloud_security_test.test_https_open_allowed: PASS (2.80319ms)
+--------------------------------------------------------------------------------
+PASS: 120/120
+
+===== SUPPLEMENTAL LAMBDA ARN VALIDATION =====
+
+2026-12-21
+
+Scope:
+Fixed lambda_source_arn_valid to reject wildcard characters
+in ARN partition, service, region, account, and resource components.
+Optional region/account components are handled by separate Rego rules.
+
+Focused wildcard region/account regression tests:
+Command:
+opa test policies/phase17_security.rego policies/phase17_regression_test.rego -v -r 'test_lambda_service_with_wildcard_(region|account)_source_arn_denied'
+Result: PASS 2/2
+
+Valid scoped source ARN regression:
+Result: PASS 1/1
+
+Full Lambda regression group:
+Command:
+opa test policies/phase17_security.rego policies/phase17_regression_test.rego -v -r 'test_lambda_'
+Result: PASS 19/19
+
+Complete OPA policy suite:
+Command:
+opa test policies/ -v
+Result: PASS 126/126
+
+Conclusion:
+The Lambda source ARN wildcard-scope defect is corrected.
+All 19 Lambda regression tests and all 126 policy tests passed.
+The earlier 120/120 validation above is retained as historical evidence.
+
+===== TOOLCHAIN VERSION RECONCILIATION =====
+
+Verified: 2026-12-21
+
+Historical full-suite validation on 2026-12-17:
+Standalone OPA 1.9.0 (see original version header).
+
+Current standalone OPA CLI subsequently verified:
+OPA 1.20.1
+Executable: /usr/local/bin/opa
+
+Conftest:
+Conftest 0.69.0
+Embedded OPA 1.19.0
+
+The 2026-12-21 supplemental test results are retained as recorded.
+Their execution-time OPA version was not captured in that supplement;
+no retrospective version attribution is made.
+
+
+Supplemental validation — 2026-12-21 (D48/D49 and current policy regression suite)
+Command: opa test policies/ -v
+Result: PASS: 137/137
+Coverage includes D48 dedicated security-group ingress regressions, D49 nested-module S3 AES256 regression, Phase 17 controls, and existing G1/G2/G3 and HCL policy tests.
+Exit code: 0
+
+Final PR17 validation — 2026-12-21
+Command: opa test policies/ -v
+Result: PASS: 137/137
+Exit code: 0

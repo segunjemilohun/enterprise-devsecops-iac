@@ -1,0 +1,27 @@
+4
+[SKIPPED] appsec: no Semgrep report
+[OK     ] checkov-autofixer: exit 0
+[OK     ] rollback: all files restored: check failed: validate
+findings: 9 (AUTO 3, MANUAL 5) | applied=False rolled_back=True exit=1
+[shim] terraform validate call #1 in /home/ubuntu/iac-x
+[shim] terraform validate call #2 in /home/ubuntu/iac-x
+[shim] FAILING validate call #2 (stage 3); directory state saved to /tmp/inflight
++resource "aws_s3_bucket_server_side_encryption_configuration" "data_sse" {
++  bucket = aws_s3_bucket.data.id
++  rule {
++    apply_server_side_encryption_by_default {
++      sse_algorithm = "AES256"
++    }
++  }
++}
++    from_port   = 443
++    to_port     = 443
++    protocol    = "tcp"
++    cidr_blocks = ["0.0.0.0/0"]
++  }
++  egress {
+iam.tf: OK
+main.tf: OK
+network.tf: OK
+storage.tf: OK
+4

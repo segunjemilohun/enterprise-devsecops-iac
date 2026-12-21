@@ -1,0 +1,117 @@
+{
+  "mode": "all",
+  "tf_dir": "/home/ubuntu/iac-x",
+  "applied": false,
+  "rolled_back": true,
+  "stages": [
+    {
+      "stage": "appsec",
+      "status": "SKIPPED",
+      "detail": "no Semgrep report"
+    },
+    {
+      "stage": "checkov-autofixer",
+      "status": "OK",
+      "detail": "exit 0"
+    },
+    {
+      "stage": "rollback",
+      "status": "OK",
+      "detail": "all files restored: check failed: validate"
+    }
+  ],
+  "findings": [
+    {
+      "stage": "checkov-autofixer",
+      "rule": "IAM_WILDCARD",
+      "address": "aws_iam_role_policy.create",
+      "class": "MANUAL",
+      "action_or_guidance": "wildcard IAM needs a human-authored least-privilege policy"
+    },
+    {
+      "stage": "checkov-autofixer",
+      "rule": "IAM_WILDCARD",
+      "address": "aws_iam_role_policy.pass",
+      "class": "MANUAL",
+      "action_or_guidance": "wildcard IAM needs a human-authored least-privilege policy"
+    },
+    {
+      "stage": "checkov-autofixer",
+      "rule": "S3_ENCRYPTION",
+      "address": "aws_s3_bucket.data",
+      "class": "AUTO",
+      "action_or_guidance": "added aws_s3_bucket_server_side_encryption_configuration (AES256)"
+    },
+    {
+      "stage": "checkov-autofixer",
+      "rule": "S3_ENCRYPTION",
+      "address": "aws_s3_bucket.logs",
+      "class": "SKIPPED",
+      "action_or_guidance": "encryption resource already exists"
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G3-open-egress",
+      "address": "aws_security_group.open",
+      "file": "network.tf",
+      "line": 4,
+      "class": "AUTO",
+      "action_or_guidance": "Restrict open egress block to tcp/443, udp/53"
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G3-open-egress",
+      "address": "aws_vpc_security_group_egress_rule.all",
+      "file": "network.tf",
+      "line": 12,
+      "class": "AUTO",
+      "action_or_guidance": "Restrict open egress rule to tcp/443, udp/53"
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G2-sink-encryption",
+      "address": "aws_db_instance.main",
+      "file": "storage.tf",
+      "line": 29,
+      "class": "MANUAL",
+      "action_or_guidance": "Encryption at rest cannot be enabled in place; changing storage_encrypted forces replacement and would destroy data. Snapshot the instance, copy the snapshot with encryption (kms_key_id), restore it as a new aws_db_instance, cut over, then remove the old one."
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G2-sink-encryption",
+      "address": "aws_ebs_volume.scratch",
+      "file": "storage.tf",
+      "line": 40,
+      "class": "MANUAL",
+      "action_or_guidance": "Encryption cannot be enabled in place; changing encrypted forces replacement and would destroy data. Snapshot the volume, create an encrypted volume from the snapshot, re-attach it, then remove the old volume."
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G1-privesc-pair",
+      "address": "aws_iam_role.deployer",
+      "file": "iam.tf",
+      "line": 1,
+      "class": "MANUAL",
+      "action_or_guidance": "Role can iam:PassRole and create compute (lambda:createfunction). Scope iam:PassRole Resource to specific role ARNs, add an iam:PassedToService condition, and split the creation permission into a separate role. Not auto-fixed: the right scope depends on which role and service need it."
+    }
+  ],
+  "checks": [
+    {
+      "name": "fmt",
+      "status": "PASS",
+      "detail": ""
+    },
+    {
+      "name": "init",
+      "status": "PASS",
+      "detail": "\u001b[0m\u001b[1mInitializing provider plugins...\u001b[0m\n- Reusing previous version of hashicorp/aws from the dependency lock file\n- Using previously-installed hashicorp/aws v5.100.0\n\n\u001b[0m\u001b[1m\u001b[32mTerraform has been successfully initialized!\u001b[0m\u001b[32m\u001b[0m\n\u001b[0m\u001b[32m\nYou may now begin working with Terraform. Try running \"terraform plan\" to see\nany changes that are required for your infrastructure. All Terraform commands\nshould now work.\n\nIf you ever set or change modules or backend configuration for Terraform,\nrerun this command to reinitialize your working directory. If you forget, other\ncommands will detect it and remind you to do so if necessary.\u001b[0m"
+    },
+    {
+      "name": "validate",
+      "status": "FAIL",
+      "detail": ""
+    }
+  ],
+  "exit_code": 1,
+  "error": "check failed: validate"
+}

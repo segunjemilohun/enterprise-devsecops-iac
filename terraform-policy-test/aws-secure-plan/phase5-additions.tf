@@ -42,6 +42,29 @@ data "aws_iam_policy_document" "kms" {
 
     resources = [aws_kms_key.secure.arn]
   }
+
+  statement {
+    sid    = "AllowCloudTrailToEncryptLogs"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudtrail.amazonaws.com"]
+    }
+
+    actions = [
+      "kms:GenerateDataKey*",
+      "kms:DescribeKey"
+    ]
+
+    resources = ["*"]
+
+    condition {
+      test     = "StringLike"
+      variable = "kms:EncryptionContext:aws:cloudtrail:arn"
+      values   = [local.phase5_cloudtrail_arn]
+    }
+  }
 }
 
 resource "aws_kms_key_policy" "secure" {
@@ -240,9 +263,84 @@ data "aws_iam_policy_document" "access_logs" {
     }
   }
 
+  statement {
+    sid    = "AllowCloudTrailBucketAclCheck"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudtrail.amazonaws.com"]
+    }
+
+    actions   = ["s3:GetBucketAcl"]
+    resources = [aws_s3_bucket.access_logs.arn]
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceArn"
+      values   = [local.phase5_cloudtrail_arn]
+    }
+  }
+
+  statement {
+    sid    = "AllowCloudTrailLogDelivery"
+    effect = "Allow"
+
+    principals {
+      type        = "Service"
+      identifiers = ["cloudtrail.amazonaws.com"]
+    }
+
+    actions = ["s3:PutObject"]
+
+    resources = [
+      "${aws_s3_bucket.access_logs.arn}/AWSLogs/${local.phase5_account_id}/*"
+    ]
+
+    condition {
+      test     = "StringEquals"
+      variable = "s3:x-amz-acl"
+      values   = ["bucket-owner-full-control"]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceArn"
+      values   = [local.phase5_cloudtrail_arn]
+    }
+
+    condition {
+      test     = "StringEquals"
+      variable = "aws:SourceAccount"
+      values   = [local.phase5_account_id]
+    }
+  }
 }
 
 resource "aws_s3_bucket_policy" "access_logs" {
   bucket = aws_s3_bucket.access_logs.id
   policy = data.aws_iam_policy_document.access_logs.json
+}
+
+locals {
+  phase5_account_id      = "123456789012"
+  phase5_cloudtrail_name = "enterprise-devsecops-phase5-trail"
+  phase5_cloudtrail_arn  = "arn:aws:cloudtrail:us-east-1:${local.phase5_account_id}:trail/${local.phase5_cloudtrail_name}"
+}
+
+resource "aws_cloudtrail" "secure" {
+  name                          = local.phase5_cloudtrail_name
+  s3_bucket_name                = aws_s3_bucket.access_logs.id
+  is_multi_region_trail         = true
+  include_global_service_events = true
+  enable_logging                = true
+  enable_log_file_validation    = true
+  kms_key_id                    = aws_kms_key.secure.arn
+
+  tags = local.mandatory_tags
+
+  depends_on = [
+    aws_s3_bucket_policy.access_logs,
+    aws_kms_key_policy.secure
+  ]
 }

@@ -1,0 +1,14 @@
+### BASE BRANCH origin/iac-autofix-demo @ aadabf0 (no PR #16 changes)
+--- gates / Gate 4
+Gate 4 exit: 1
+Passed checks: 1, Failed checks: 3, Skipped checks: 0
+	FAILED for resource: aws_security_group.web
+	FAILED for resource: aws_security_group.web
+	FAILED for resource: aws_s3_bucket.logs
+--- IaC Security Checks / Phase 5 critical gate
+Phase 5 gate exit: 1
+	FAILED for resource: aws_security_group.web
+	File: /fixture/main.tf:23-47
+	FAILED for resource: aws_s3_bucket.logs
+	File: /fixture/main.tf:18-20
+### files PR #16 changes under terraform/, policy/, security/ (expect none):

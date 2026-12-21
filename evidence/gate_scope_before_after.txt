@@ -1,0 +1,12 @@
+=== BEFORE: Phase 5 production gate on this tree (insecure terraform/fixture is inside terraform/)
+exit: 1
+	FAILED for resource: aws_s3_bucket.logs
+	FAILED for resource: aws_security_group.web
+=== AFTER: Phase 5 production gate on the same tree
+exit: 0
+=== Phase 5 negative-test script (it exists to prove the gate can still fail)
+exit: 0
+Testing that critical Checkov findings block CI...
+PASS: Both critical vulnerabilities were detected and blocked.
+=== repository-wide Checkov scan: findings that point into the fixtures (expect 0)
+0

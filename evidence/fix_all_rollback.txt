@@ -1,0 +1,10 @@
+4
+[SKIPPED] appsec: no Semgrep report
+[FAIL   ] checkov-autofixer: exit 1
+[OK     ] rollback: all files restored: terraform_autofixer.py exited 1
+findings: 4 (AUTO 1, MANUAL 2) | applied=False rolled_back=True exit=1
+iam.tf: OK
+main.tf: OK
+network.tf: OK
+storage.tf: OK
+4

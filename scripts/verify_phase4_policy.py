@@ -36,20 +36,76 @@ CASES = [
             "missing mandatory Project tag",
         ],
     },
+    {
+        "name": "Phase 17 secure plan — CloudTrail present",
+        "file": "terraform-policy-test/aws-secure-plan/tfplan.json",
+        "expected": "pass",
+        "policy": "policies",
+        "namespace": "phase17_security",
+    },
+    {
+        "name": "Phase 17 real plan — CloudTrail missing",
+        "file": "terraform-policy-test/aws-real-plan/tfplan.json",
+        "expected": "fail",
+        "policy": "policies",
+        "namespace": "phase17_security",
+        "required_findings": [
+           "[CLOUDTRAIL_LOGGING_UNVERIFIED]",
+        ],
+    },
+    {
+        "name": "Phase 17 Lambda insecure — public principal denied",
+        "file": "terraform-policy-test/phase17-lambda/lambda-insecure.json",
+        "expected": "fail",
+        "policy": "policies",
+        "namespace": "phase17_security",
+        "required_findings": [
+            "[LAMBDA_PERMISSION_TOO_BROAD]",
+        ],
+    },
+    {
+        "name": "Phase 17 Lambda secure — scoped service permission allowed",
+        "file": "terraform-policy-test/phase17-lambda/lambda-secure.json",
+        "expected": "pass",
+        "policy": "policies",
+        "namespace": "phase17_security",
+    },
+    {
+        "name": "Phase 17 EBS snapshot insecure — public sharing denied",
+        "file": "terraform-policy-test/phase17-ebs-snapshot/snapshot-public.json",
+        "expected": "fail",
+        "policy": "policies",
+        "namespace": "phase17_security",
+        "required_findings": [
+            "[EBS_SNAPSHOT_PUBLIC_SHARING]",
+        ],
+    },
+    {
+        "name": "Phase 17 EBS snapshot secure — restricted account allowed",
+        "file": "terraform-policy-test/phase17-ebs-snapshot/snapshot-restricted.json",
+        "expected": "pass",
+        "policy": "policies",
+        "namespace": "phase17_security",
+    },
 ]
 
 
 def verify(case):
+    command = [
+        "conftest",
+        "test",
+        case["file"],
+        "--policy",
+        case.get("policy", "policy/"),
+    ]
+
+    if case.get("namespace"):
+        command.extend(["--namespace", case["namespace"]])
+
+    command.extend(["--output", "json"])
+
     result = subprocess.run(
-        [
-            "conftest",
-            "test",
-            case["file"],
-            "--policy",
-            "policy/",
-            "--output",
-            "json",
-        ],
+        command,
         capture_output=True,
         text=True,
         check=False,

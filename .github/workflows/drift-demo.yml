@@ -6,7 +6,6 @@ on:
     - cron: "0 6 * * *"
 
 permissions:
-  id-token: write
   contents: read
 
 jobs:
@@ -14,12 +13,16 @@ jobs:
     name: Drift Demo
     runs-on: ubuntu-latest
 
+    permissions:
+      contents: read
+      id-token: write
+
     steps:
       - name: Checkout repository
-        uses: actions/checkout@v4
+        uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
 
       - name: Configure AWS credentials
-        uses: aws-actions/configure-aws-credentials@v4
+        uses: aws-actions/configure-aws-credentials@7474bc4690e29a8392af63c5b98e7449536d5c3a # v4
         with:
           role-to-assume: arn:aws:iam::011122914928:role/GitHubActions-Terraform-DriftDetection
           aws-region: us-east-1
@@ -28,7 +31,7 @@ jobs:
         run: aws sts get-caller-identity
 
       - name: Setup Terraform
-        uses: hashicorp/setup-terraform@v4
+        uses: hashicorp/setup-terraform@dfe3c3f87815947d99a8997f908cb6525fc44e9e # v4
         with:
           terraform_wrapper: false
 
@@ -44,12 +47,12 @@ jobs:
         working-directory: drift-demo
         run: terraform validate
 
-      - name: Verify live SSM value
+      - name: Verify live SSM parameter
         run: |
           aws ssm get-parameter \
             --region us-east-1 \
             --name "/enterprise-devsecops/drift-demo" \
-            --query 'Parameter.[Name,Value,Version]' \
+            --query 'Parameter.[Name,Version]' \
             --output table
 
       - name: Terraform Drift Check
@@ -67,8 +70,7 @@ jobs:
 
           EXIT_CODE=$?
 
-          echo "Terraform plan exit code: $EXIT_CODE"
-          cat drift-output.txt
+          echo "Terraform plan completed with exit code: $EXIT_CODE"
 
           echo "exit_code=$EXIT_CODE" >> "$GITHUB_OUTPUT"
 
@@ -87,23 +89,10 @@ jobs:
 
           exit 0
 
-      - name: Prepare Drift Summary
-        if: steps.drift.outputs.exit_code == '2'
-        id: summary
-        working-directory: drift-demo
-        shell: bash
-        run: |
-          {
-            echo "summary<<EOF"
-            tail -n 25 drift-output.txt
-            echo "EOF"
-          } >> "$GITHUB_OUTPUT"
-
       - name: Send Slack Drift Alert
         if: steps.drift.outputs.exit_code == '2'
         env:
           SLACK_WEBHOOK_URL: ${{ secrets.SLACK_WEBHOOK_URL }}
-          DRIFT_SUMMARY: ${{ steps.summary.outputs.summary }}
         shell: bash
         run: |
           PAYLOAD=$(jq -n \
@@ -112,7 +101,6 @@ jobs:
             --arg branch "${{ github.ref_name }}" \
             --arg run_id "${{ github.run_id }}" \
             --arg actor "${{ github.actor }}" \
-            --arg summary "$DRIFT_SUMMARY" \
             '{
               text:
                 ("🚨 *TERRAFORM DRIFT DETECTED*\n\n" +
@@ -123,7 +111,7 @@ jobs:
                  "*Status:* DRIFT DETECTED\n" +
                  "*Triggered by:* " + $actor + "\n" +
                  "*Run ID:* " + $run_id + "\n\n" +
-                 "*Drift Summary:*\n```" + $summary + "```")
+                 "*Action:* Review the Terraform plan in the authorized environment.")
             }')
 
           curl --fail-with-body \
@@ -137,6 +125,11 @@ jobs:
         shell: bash
         run: |
           EXIT_CODE="${{ steps.drift.outputs.exit_code }}"
+
+          if ! [[ "$EXIT_CODE" =~ ^[0-2]$ ]]; then
+            echo "❌ Terraform drift check did not produce a valid exit code."
+            exit 1
+          fi
 
           if [ "$EXIT_CODE" -eq 0 ]; then
             echo "✅ Infrastructure matches Terraform configuration."

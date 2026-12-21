@@ -1,0 +1,43 @@
+PR17 LOCAL PYTEST VALIDATION
+2026-12-17T17:24:39+01:00
+Python 3.10.12
+pytest 9.1.1
+===== FULL PYTEST SUITE =====
+........................................................................ [ 32%]
+........................................................................ [ 65%]
+........................................................................ [ 98%]
+...                                                                      [100%]
+219 passed in 16.85s
+
+===== SUPPLEMENTAL PYTEST VALIDATION =====
+
+2026-12-21
+
+Command:
+python3 -m pytest -q
+
+Result:
+219 passed in 18.13s
+
+Conclusion:
+The complete Python regression suite passed.
+The earlier 219/219 result is retained as historical evidence.
+
+Supplemental validation — 2026-12-21
+Command: python3 -m pytest -q
+Result: 219 passed in 21.69s
+Exit code: 0
+
+Supplemental validation — 2026-12-21 (D50)
+Initial malformed after_unknown regression: 4 failed, 35 passed, confirming fail-open behavior.
+After verifier correction:
+Command: python3 -m pytest -q tests/py/test_drift_plan.py
+Result: 39 passed in 1.26s
+Command: python3 -m pytest -q
+Result: 223 passed in 16.68s
+Exit code: 0
+
+Final PR17 validation — 2026-12-21
+Command: python3 -m pytest -q
+Result: 223 passed in 18.59s
+Exit code: 0

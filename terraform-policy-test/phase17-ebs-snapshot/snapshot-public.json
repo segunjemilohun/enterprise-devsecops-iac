@@ -1,0 +1,4264 @@
+{
+  "format_version": "1.2",
+  "terraform_version": "1.16.1",
+  "planned_values": {
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_cloudtrail.secure",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "advanced_event_selector": [],
+            "cloud_watch_logs_group_arn": null,
+            "cloud_watch_logs_role_arn": null,
+            "enable_log_file_validation": true,
+            "enable_logging": true,
+            "event_selector": [],
+            "include_global_service_events": true,
+            "insight_selector": [],
+            "is_multi_region_trail": true,
+            "is_organization_trail": false,
+            "name": "enterprise-devsecops-phase5-trail",
+            "s3_key_prefix": null,
+            "sns_topic_name": null,
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            }
+          },
+          "sensitive_values": {
+            "advanced_event_selector": [],
+            "event_selector": [],
+            "insight_selector": [],
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_default_security_group.secure",
+          "mode": "managed",
+          "type": "aws_default_security_group",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "egress": [],
+            "ingress": [],
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            }
+          },
+          "sensitive_values": {
+            "egress": [],
+            "ingress": [],
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_flow_log.secure",
+          "mode": "managed",
+          "type": "aws_flow_log",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "deliver_cross_account_role": null,
+            "destination_options": [],
+            "eni_id": null,
+            "iam_role_arn": null,
+            "log_destination_type": "s3",
+            "max_aggregation_interval": 600,
+            "subnet_id": null,
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "traffic_type": "ALL",
+            "transit_gateway_attachment_id": null,
+            "transit_gateway_id": null
+          },
+          "sensitive_values": {
+            "destination_options": [],
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_kms_key.secure",
+          "mode": "managed",
+          "type": "aws_kms_key",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bypass_policy_lockout_safety_check": false,
+            "custom_key_store_id": null,
+            "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+            "deletion_window_in_days": null,
+            "description": "KMS key for positive policy test",
+            "enable_key_rotation": true,
+            "is_enabled": true,
+            "key_usage": "ENCRYPT_DECRYPT",
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "timeouts": null,
+            "xks_key_id": null
+          },
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_kms_key_policy.secure",
+          "mode": "managed",
+          "type": "aws_kms_key_policy",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bypass_policy_lockout_safety_check": false
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_network_interface.secure",
+          "mode": "managed",
+          "type": "aws_network_interface",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "description": null,
+            "ipv6_address_list_enabled": false,
+            "private_ip_list_enabled": false,
+            "source_dest_check": true,
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            }
+          },
+          "sensitive_values": {
+            "attachment": [],
+            "ipv4_prefixes": [],
+            "ipv6_address_list": [],
+            "ipv6_addresses": [],
+            "ipv6_prefixes": [],
+            "private_ip_list": [],
+            "private_ips": [],
+            "security_groups": [],
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_s3_bucket.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "access_logs",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "enterprise-devsecops-phase5-access-logs",
+            "force_destroy": false,
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "cors_rule": [],
+            "grant": [],
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "replication_configuration": [],
+            "server_side_encryption_configuration": [],
+            "tags": {},
+            "tags_all": {},
+            "versioning": [],
+            "website": []
+          }
+        },
+        {
+          "address": "aws_s3_bucket.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "bucket": "enterprise-devsecops-phase4-secure-test",
+            "force_destroy": false,
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "cors_rule": [],
+            "grant": [],
+            "lifecycle_rule": [],
+            "logging": [],
+            "object_lock_configuration": [],
+            "replication_configuration": [],
+            "server_side_encryption_configuration": [],
+            "tags": {},
+            "tags_all": {},
+            "versioning": [],
+            "website": []
+          }
+        },
+        {
+          "address": "aws_s3_bucket_lifecycle_configuration.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_lifecycle_configuration",
+          "name": "access_logs",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "rule": [
+              {
+                "abort_incomplete_multipart_upload": [
+                  {
+                    "days_after_initiation": 7
+                  }
+                ],
+                "expiration": [
+                  {
+                    "date": null,
+                    "days": 365,
+                    "expired_object_delete_marker": false
+                  }
+                ],
+                "filter": [
+                  {
+                    "and": [],
+                    "object_size_greater_than": null,
+                    "object_size_less_than": null,
+                    "prefix": "",
+                    "tag": []
+                  }
+                ],
+                "id": "log-retention",
+                "noncurrent_version_expiration": [
+                  {
+                    "newer_noncurrent_versions": null,
+                    "noncurrent_days": 90
+                  }
+                ],
+                "noncurrent_version_transition": [],
+                "prefix": "",
+                "status": "Enabled",
+                "transition": []
+              }
+            ],
+            "timeouts": null,
+            "transition_default_minimum_object_size": "all_storage_classes_128K"
+          },
+          "sensitive_values": {
+            "rule": [
+              {
+                "abort_incomplete_multipart_upload": [
+                  {}
+                ],
+                "expiration": [
+                  {}
+                ],
+                "filter": [
+                  {
+                    "and": [],
+                    "tag": []
+                  }
+                ],
+                "noncurrent_version_expiration": [
+                  {}
+                ],
+                "noncurrent_version_transition": [],
+                "transition": []
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_lifecycle_configuration.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_lifecycle_configuration",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "rule": [
+              {
+                "abort_incomplete_multipart_upload": [
+                  {
+                    "days_after_initiation": 7
+                  }
+                ],
+                "expiration": [],
+                "filter": [
+                  {
+                    "and": [],
+                    "object_size_greater_than": null,
+                    "object_size_less_than": null,
+                    "prefix": "",
+                    "tag": []
+                  }
+                ],
+                "id": "expire-noncurrent-versions",
+                "noncurrent_version_expiration": [
+                  {
+                    "newer_noncurrent_versions": null,
+                    "noncurrent_days": 90
+                  }
+                ],
+                "noncurrent_version_transition": [],
+                "prefix": "",
+                "status": "Enabled",
+                "transition": []
+              }
+            ],
+            "timeouts": null,
+            "transition_default_minimum_object_size": "all_storage_classes_128K"
+          },
+          "sensitive_values": {
+            "rule": [
+              {
+                "abort_incomplete_multipart_upload": [
+                  {}
+                ],
+                "expiration": [],
+                "filter": [
+                  {
+                    "and": [],
+                    "tag": []
+                  }
+                ],
+                "noncurrent_version_expiration": [
+                  {}
+                ],
+                "noncurrent_version_transition": [],
+                "transition": []
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_logging.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_logging",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "expected_bucket_owner": null,
+            "target_grant": [],
+            "target_object_key_format": [],
+            "target_prefix": "access-logs/"
+          },
+          "sensitive_values": {
+            "target_grant": [],
+            "target_object_key_format": []
+          }
+        },
+        {
+          "address": "aws_s3_bucket_policy.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "access_logs",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "access_logs",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "block_public_acls": true,
+            "block_public_policy": true,
+            "ignore_public_acls": true,
+            "restrict_public_buckets": true
+          },
+          "sensitive_values": {}
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "access_logs",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "expected_bucket_owner": null,
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "kms_master_key_id": "",
+                    "sse_algorithm": "AES256"
+                  }
+                ],
+                "bucket_key_enabled": null
+              }
+            ]
+          },
+          "sensitive_values": {
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "expected_bucket_owner": null,
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": "aws:kms"
+                  }
+                ],
+                "bucket_key_enabled": null
+              }
+            ]
+          },
+          "sensitive_values": {
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {}
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_versioning.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "access_logs",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "expected_bucket_owner": null,
+            "mfa": null,
+            "versioning_configuration": [
+              {
+                "status": "Enabled"
+              }
+            ]
+          },
+          "sensitive_values": {
+            "versioning_configuration": [
+              {}
+            ]
+          }
+        },
+        {
+          "address": "aws_s3_bucket_versioning.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "expected_bucket_owner": null,
+            "mfa": null,
+            "versioning_configuration": [
+              {
+                "status": "Enabled"
+              }
+            ]
+          },
+          "sensitive_values": {
+            "versioning_configuration": [
+              {}
+            ]
+          }
+        },
+        {
+          "address": "aws_security_group.secure",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "description": "Positive policy test",
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  "0.0.0.0/0"
+                ],
+                "description": "Allow HTTPS traffic for security policy testing",
+                "from_port": 443,
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "protocol": "tcp",
+                "security_groups": [],
+                "self": false,
+                "to_port": 443
+              }
+            ],
+            "name": "phase4-secure-security-group",
+            "revoke_rules_on_delete": false,
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "egress": [],
+            "ingress": [
+              {
+                "cidr_blocks": [
+                  false
+                ],
+                "ipv6_cidr_blocks": [],
+                "prefix_list_ids": [],
+                "security_groups": []
+              }
+            ],
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_subnet.secure",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "assign_ipv6_address_on_creation": false,
+            "cidr_block": "10.50.1.0/24",
+            "customer_owned_ipv4_pool": null,
+            "enable_dns64": false,
+            "enable_lni_at_device_index": null,
+            "enable_resource_name_dns_a_record_on_launch": false,
+            "enable_resource_name_dns_aaaa_record_on_launch": false,
+            "ipv6_cidr_block": null,
+            "ipv6_native": false,
+            "map_customer_owned_ip_on_launch": null,
+            "map_public_ip_on_launch": false,
+            "outpost_arn": null,
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "timeouts": null
+          },
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "aws_vpc.secure",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "secure",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 1,
+          "values": {
+            "assign_generated_ipv6_cidr_block": null,
+            "cidr_block": "10.50.0.0/16",
+            "enable_dns_hostnames": true,
+            "enable_dns_support": true,
+            "instance_tenancy": "default",
+            "ipv4_ipam_pool_id": null,
+            "ipv4_netmask_length": null,
+            "ipv6_ipam_pool_id": null,
+            "ipv6_netmask_length": null,
+            "tags": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            },
+            "tags_all": {
+              "CostCenter": "Security",
+              "Environment": "dev",
+              "Owner": "SecurityTeam",
+              "Project": "Enterprise-DevSecOps"
+            }
+          },
+          "sensitive_values": {
+            "tags": {},
+            "tags_all": {}
+          }
+        },
+        {
+          "address": "data.aws_iam_policy_document.access_logs",
+          "mode": "data",
+          "type": "aws_iam_policy_document",
+          "name": "access_logs",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "override_json": null,
+            "override_policy_documents": null,
+            "policy_id": null,
+            "source_json": null,
+            "source_policy_documents": null,
+            "statement": [
+              {
+                "actions": [
+                  "s3:PutObject"
+                ],
+                "condition": [
+                  {
+                    "test": "ArnLike",
+                    "values": [
+                      null
+                    ],
+                    "variable": "aws:SourceArn"
+                  },
+                  {
+                    "test": "StringEquals",
+                    "values": [
+                      "123456789012"
+                    ],
+                    "variable": "aws:SourceAccount"
+                  }
+                ],
+                "effect": "Allow",
+                "not_actions": null,
+                "not_principals": [],
+                "not_resources": null,
+                "principals": [
+                  {
+                    "identifiers": [
+                      "logging.s3.amazonaws.com"
+                    ],
+                    "type": "Service"
+                  }
+                ],
+                "resources": [
+                  null
+                ],
+                "sid": "AllowS3ServerAccessLogging"
+              },
+              {
+                "actions": [
+                  "s3:GetBucketAcl",
+                  "s3:ListBucket"
+                ],
+                "condition": [
+                  {
+                    "test": "ArnLike",
+                    "values": [
+                      "arn:aws:logs:us-east-1:123456789012:*"
+                    ],
+                    "variable": "aws:SourceArn"
+                  },
+                  {
+                    "test": "StringEquals",
+                    "values": [
+                      "123456789012"
+                    ],
+                    "variable": "aws:SourceAccount"
+                  }
+                ],
+                "effect": "Allow",
+                "not_actions": null,
+                "not_principals": [],
+                "not_resources": null,
+                "principals": [
+                  {
+                    "identifiers": [
+                      "delivery.logs.amazonaws.com"
+                    ],
+                    "type": "Service"
+                  }
+                ],
+                "resources": [
+                  null
+                ],
+                "sid": "AllowVPCFlowLogsBucketAccess"
+              },
+              {
+                "actions": [
+                  "s3:PutObject"
+                ],
+                "condition": [
+                  {
+                    "test": "ArnLike",
+                    "values": [
+                      "arn:aws:logs:us-east-1:123456789012:*"
+                    ],
+                    "variable": "aws:SourceArn"
+                  },
+                  {
+                    "test": "StringEquals",
+                    "values": [
+                      "123456789012"
+                    ],
+                    "variable": "aws:SourceAccount"
+                  }
+                ],
+                "effect": "Allow",
+                "not_actions": null,
+                "not_principals": [],
+                "not_resources": null,
+                "principals": [
+                  {
+                    "identifiers": [
+                      "delivery.logs.amazonaws.com"
+                    ],
+                    "type": "Service"
+                  }
+                ],
+                "resources": [
+                  null
+                ],
+                "sid": "AllowVPCFlowLogsDelivery"
+              },
+              {
+                "actions": [
+                  "s3:GetBucketAcl"
+                ],
+                "condition": [
+                  {
+                    "test": "StringEquals",
+                    "values": [
+                      "arn:aws:cloudtrail:us-east-1:123456789012:trail/enterprise-devsecops-phase5-trail"
+                    ],
+                    "variable": "aws:SourceArn"
+                  }
+                ],
+                "effect": "Allow",
+                "not_actions": null,
+                "not_principals": [],
+                "not_resources": null,
+                "principals": [
+                  {
+                    "identifiers": [
+                      "cloudtrail.amazonaws.com"
+                    ],
+                    "type": "Service"
+                  }
+                ],
+                "resources": [
+                  null
+                ],
+                "sid": "AllowCloudTrailBucketAclCheck"
+              },
+              {
+                "actions": [
+                  "s3:PutObject"
+                ],
+                "condition": [
+                  {
+                    "test": "StringEquals",
+                    "values": [
+                      "123456789012"
+                    ],
+                    "variable": "aws:SourceAccount"
+                  },
+                  {
+                    "test": "StringEquals",
+                    "values": [
+                      "arn:aws:cloudtrail:us-east-1:123456789012:trail/enterprise-devsecops-phase5-trail"
+                    ],
+                    "variable": "aws:SourceArn"
+                  },
+                  {
+                    "test": "StringEquals",
+                    "values": [
+                      "bucket-owner-full-control"
+                    ],
+                    "variable": "s3:x-amz-acl"
+                  }
+                ],
+                "effect": "Allow",
+                "not_actions": null,
+                "not_principals": [],
+                "not_resources": null,
+                "principals": [
+                  {
+                    "identifiers": [
+                      "cloudtrail.amazonaws.com"
+                    ],
+                    "type": "Service"
+                  }
+                ],
+                "resources": [
+                  null
+                ],
+                "sid": "AllowCloudTrailLogDelivery"
+              }
+            ],
+            "version": null
+          },
+          "sensitive_values": {
+            "statement": [
+              {
+                "actions": [
+                  false
+                ],
+                "condition": [
+                  {
+                    "values": [
+                      false
+                    ]
+                  },
+                  {
+                    "values": [
+                      false
+                    ]
+                  }
+                ],
+                "not_principals": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      false
+                    ]
+                  }
+                ],
+                "resources": [
+                  false
+                ]
+              },
+              {
+                "actions": [
+                  false,
+                  false
+                ],
+                "condition": [
+                  {
+                    "values": [
+                      false
+                    ]
+                  },
+                  {
+                    "values": [
+                      false
+                    ]
+                  }
+                ],
+                "not_principals": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      false
+                    ]
+                  }
+                ],
+                "resources": [
+                  false
+                ]
+              },
+              {
+                "actions": [
+                  false
+                ],
+                "condition": [
+                  {
+                    "values": [
+                      false
+                    ]
+                  },
+                  {
+                    "values": [
+                      false
+                    ]
+                  }
+                ],
+                "not_principals": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      false
+                    ]
+                  }
+                ],
+                "resources": [
+                  false
+                ]
+              },
+              {
+                "actions": [
+                  false
+                ],
+                "condition": [
+                  {
+                    "values": [
+                      false
+                    ]
+                  }
+                ],
+                "not_principals": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      false
+                    ]
+                  }
+                ],
+                "resources": [
+                  false
+                ]
+              },
+              {
+                "actions": [
+                  false
+                ],
+                "condition": [
+                  {
+                    "values": [
+                      false
+                    ]
+                  },
+                  {
+                    "values": [
+                      false
+                    ]
+                  },
+                  {
+                    "values": [
+                      false
+                    ]
+                  }
+                ],
+                "not_principals": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      false
+                    ]
+                  }
+                ],
+                "resources": [
+                  false
+                ]
+              }
+            ]
+          }
+        },
+        {
+          "address": "data.aws_iam_policy_document.kms",
+          "mode": "data",
+          "type": "aws_iam_policy_document",
+          "name": "kms",
+          "provider_name": "registry.terraform.io/hashicorp/aws",
+          "schema_version": 0,
+          "values": {
+            "override_json": null,
+            "override_policy_documents": null,
+            "policy_id": null,
+            "source_json": null,
+            "source_policy_documents": null,
+            "statement": [
+              {
+                "actions": [
+                  "kms:DescribeKey",
+                  "kms:EnableKeyRotation",
+                  "kms:GetKeyPolicy",
+                  "kms:PutKeyPolicy"
+                ],
+                "condition": [],
+                "effect": "Allow",
+                "not_actions": null,
+                "not_principals": [],
+                "not_resources": null,
+                "principals": [
+                  {
+                    "identifiers": [
+                      "arn:aws:iam::123456789012:role/Phase5KMSAdministrator"
+                    ],
+                    "type": "AWS"
+                  }
+                ],
+                "resources": [
+                  null
+                ],
+                "sid": "KeyAdministration"
+              },
+              {
+                "actions": [
+                  "kms:Decrypt",
+                  "kms:DescribeKey",
+                  "kms:Encrypt",
+                  "kms:GenerateDataKey"
+                ],
+                "condition": [],
+                "effect": "Allow",
+                "not_actions": null,
+                "not_principals": [],
+                "not_resources": null,
+                "principals": [
+                  {
+                    "identifiers": [
+                      "arn:aws:iam::123456789012:role/Phase5S3ServiceRole"
+                    ],
+                    "type": "AWS"
+                  }
+                ],
+                "resources": [
+                  null
+                ],
+                "sid": "KeyUsage"
+              },
+              {
+                "actions": [
+                  "kms:DescribeKey",
+                  "kms:GenerateDataKey*"
+                ],
+                "condition": [
+                  {
+                    "test": "StringLike",
+                    "values": [
+                      "arn:aws:cloudtrail:us-east-1:123456789012:trail/enterprise-devsecops-phase5-trail"
+                    ],
+                    "variable": "kms:EncryptionContext:aws:cloudtrail:arn"
+                  }
+                ],
+                "effect": "Allow",
+                "not_actions": null,
+                "not_principals": [],
+                "not_resources": null,
+                "principals": [
+                  {
+                    "identifiers": [
+                      "cloudtrail.amazonaws.com"
+                    ],
+                    "type": "Service"
+                  }
+                ],
+                "resources": [
+                  "*"
+                ],
+                "sid": "AllowCloudTrailToEncryptLogs"
+              }
+            ],
+            "version": null
+          },
+          "sensitive_values": {
+            "statement": [
+              {
+                "actions": [
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "condition": [],
+                "not_principals": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      false
+                    ]
+                  }
+                ],
+                "resources": [
+                  false
+                ]
+              },
+              {
+                "actions": [
+                  false,
+                  false,
+                  false,
+                  false
+                ],
+                "condition": [],
+                "not_principals": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      false
+                    ]
+                  }
+                ],
+                "resources": [
+                  false
+                ]
+              },
+              {
+                "actions": [
+                  false,
+                  false
+                ],
+                "condition": [
+                  {
+                    "values": [
+                      false
+                    ]
+                  }
+                ],
+                "not_principals": [],
+                "principals": [
+                  {
+                    "identifiers": [
+                      false
+                    ]
+                  }
+                ],
+                "resources": [
+                  false
+                ]
+              }
+            ]
+          }
+        }
+      ]
+    }
+  },
+  "resource_changes": [
+    {
+      "address": "data.aws_iam_policy_document.access_logs",
+      "mode": "data",
+      "type": "aws_iam_policy_document",
+      "name": "access_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "read"
+        ],
+        "before": null,
+        "after": {
+          "override_json": null,
+          "override_policy_documents": null,
+          "policy_id": null,
+          "source_json": null,
+          "source_policy_documents": null,
+          "statement": [
+            {
+              "actions": [
+                "s3:PutObject"
+              ],
+              "condition": [
+                {
+                  "test": "ArnLike",
+                  "values": [
+                    null
+                  ],
+                  "variable": "aws:SourceArn"
+                },
+                {
+                  "test": "StringEquals",
+                  "values": [
+                    "123456789012"
+                  ],
+                  "variable": "aws:SourceAccount"
+                }
+              ],
+              "effect": "Allow",
+              "not_actions": null,
+              "not_principals": [],
+              "not_resources": null,
+              "principals": [
+                {
+                  "identifiers": [
+                    "logging.s3.amazonaws.com"
+                  ],
+                  "type": "Service"
+                }
+              ],
+              "resources": [
+                null
+              ],
+              "sid": "AllowS3ServerAccessLogging"
+            },
+            {
+              "actions": [
+                "s3:GetBucketAcl",
+                "s3:ListBucket"
+              ],
+              "condition": [
+                {
+                  "test": "ArnLike",
+                  "values": [
+                    "arn:aws:logs:us-east-1:123456789012:*"
+                  ],
+                  "variable": "aws:SourceArn"
+                },
+                {
+                  "test": "StringEquals",
+                  "values": [
+                    "123456789012"
+                  ],
+                  "variable": "aws:SourceAccount"
+                }
+              ],
+              "effect": "Allow",
+              "not_actions": null,
+              "not_principals": [],
+              "not_resources": null,
+              "principals": [
+                {
+                  "identifiers": [
+                    "delivery.logs.amazonaws.com"
+                  ],
+                  "type": "Service"
+                }
+              ],
+              "resources": [
+                null
+              ],
+              "sid": "AllowVPCFlowLogsBucketAccess"
+            },
+            {
+              "actions": [
+                "s3:PutObject"
+              ],
+              "condition": [
+                {
+                  "test": "ArnLike",
+                  "values": [
+                    "arn:aws:logs:us-east-1:123456789012:*"
+                  ],
+                  "variable": "aws:SourceArn"
+                },
+                {
+                  "test": "StringEquals",
+                  "values": [
+                    "123456789012"
+                  ],
+                  "variable": "aws:SourceAccount"
+                }
+              ],
+              "effect": "Allow",
+              "not_actions": null,
+              "not_principals": [],
+              "not_resources": null,
+              "principals": [
+                {
+                  "identifiers": [
+                    "delivery.logs.amazonaws.com"
+                  ],
+                  "type": "Service"
+                }
+              ],
+              "resources": [
+                null
+              ],
+              "sid": "AllowVPCFlowLogsDelivery"
+            },
+            {
+              "actions": [
+                "s3:GetBucketAcl"
+              ],
+              "condition": [
+                {
+                  "test": "StringEquals",
+                  "values": [
+                    "arn:aws:cloudtrail:us-east-1:123456789012:trail/enterprise-devsecops-phase5-trail"
+                  ],
+                  "variable": "aws:SourceArn"
+                }
+              ],
+              "effect": "Allow",
+              "not_actions": null,
+              "not_principals": [],
+              "not_resources": null,
+              "principals": [
+                {
+                  "identifiers": [
+                    "cloudtrail.amazonaws.com"
+                  ],
+                  "type": "Service"
+                }
+              ],
+              "resources": [
+                null
+              ],
+              "sid": "AllowCloudTrailBucketAclCheck"
+            },
+            {
+              "actions": [
+                "s3:PutObject"
+              ],
+              "condition": [
+                {
+                  "test": "StringEquals",
+                  "values": [
+                    "123456789012"
+                  ],
+                  "variable": "aws:SourceAccount"
+                },
+                {
+                  "test": "StringEquals",
+                  "values": [
+                    "arn:aws:cloudtrail:us-east-1:123456789012:trail/enterprise-devsecops-phase5-trail"
+                  ],
+                  "variable": "aws:SourceArn"
+                },
+                {
+                  "test": "StringEquals",
+                  "values": [
+                    "bucket-owner-full-control"
+                  ],
+                  "variable": "s3:x-amz-acl"
+                }
+              ],
+              "effect": "Allow",
+              "not_actions": null,
+              "not_principals": [],
+              "not_resources": null,
+              "principals": [
+                {
+                  "identifiers": [
+                    "cloudtrail.amazonaws.com"
+                  ],
+                  "type": "Service"
+                }
+              ],
+              "resources": [
+                null
+              ],
+              "sid": "AllowCloudTrailLogDelivery"
+            }
+          ],
+          "version": null
+        },
+        "after_unknown": {
+          "id": true,
+          "json": true,
+          "minified_json": true,
+          "statement": [
+            {
+              "actions": [
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    true
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                true
+              ]
+            },
+            {
+              "actions": [
+                false,
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                true
+              ]
+            },
+            {
+              "actions": [
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                true
+              ]
+            },
+            {
+              "actions": [
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                true
+              ]
+            },
+            {
+              "actions": [
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                true
+              ]
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "statement": [
+            {
+              "actions": [
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                false
+              ]
+            },
+            {
+              "actions": [
+                false,
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                false
+              ]
+            },
+            {
+              "actions": [
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                false
+              ]
+            },
+            {
+              "actions": [
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                false
+              ]
+            },
+            {
+              "actions": [
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                },
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                false
+              ]
+            }
+          ]
+        }
+      },
+      "action_reason": "read_because_config_unknown"
+    },
+    {
+      "address": "data.aws_iam_policy_document.kms",
+      "mode": "data",
+      "type": "aws_iam_policy_document",
+      "name": "kms",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "read"
+        ],
+        "before": null,
+        "after": {
+          "override_json": null,
+          "override_policy_documents": null,
+          "policy_id": null,
+          "source_json": null,
+          "source_policy_documents": null,
+          "statement": [
+            {
+              "actions": [
+                "kms:DescribeKey",
+                "kms:EnableKeyRotation",
+                "kms:GetKeyPolicy",
+                "kms:PutKeyPolicy"
+              ],
+              "condition": [],
+              "effect": "Allow",
+              "not_actions": null,
+              "not_principals": [],
+              "not_resources": null,
+              "principals": [
+                {
+                  "identifiers": [
+                    "arn:aws:iam::123456789012:role/Phase5KMSAdministrator"
+                  ],
+                  "type": "AWS"
+                }
+              ],
+              "resources": [
+                null
+              ],
+              "sid": "KeyAdministration"
+            },
+            {
+              "actions": [
+                "kms:Decrypt",
+                "kms:DescribeKey",
+                "kms:Encrypt",
+                "kms:GenerateDataKey"
+              ],
+              "condition": [],
+              "effect": "Allow",
+              "not_actions": null,
+              "not_principals": [],
+              "not_resources": null,
+              "principals": [
+                {
+                  "identifiers": [
+                    "arn:aws:iam::123456789012:role/Phase5S3ServiceRole"
+                  ],
+                  "type": "AWS"
+                }
+              ],
+              "resources": [
+                null
+              ],
+              "sid": "KeyUsage"
+            },
+            {
+              "actions": [
+                "kms:DescribeKey",
+                "kms:GenerateDataKey*"
+              ],
+              "condition": [
+                {
+                  "test": "StringLike",
+                  "values": [
+                    "arn:aws:cloudtrail:us-east-1:123456789012:trail/enterprise-devsecops-phase5-trail"
+                  ],
+                  "variable": "kms:EncryptionContext:aws:cloudtrail:arn"
+                }
+              ],
+              "effect": "Allow",
+              "not_actions": null,
+              "not_principals": [],
+              "not_resources": null,
+              "principals": [
+                {
+                  "identifiers": [
+                    "cloudtrail.amazonaws.com"
+                  ],
+                  "type": "Service"
+                }
+              ],
+              "resources": [
+                "*"
+              ],
+              "sid": "AllowCloudTrailToEncryptLogs"
+            }
+          ],
+          "version": null
+        },
+        "after_unknown": {
+          "id": true,
+          "json": true,
+          "minified_json": true,
+          "statement": [
+            {
+              "actions": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "condition": [],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                true
+              ]
+            },
+            {
+              "actions": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "condition": [],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                true
+              ]
+            },
+            {
+              "actions": [
+                false,
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                false
+              ]
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "statement": [
+            {
+              "actions": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "condition": [],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                false
+              ]
+            },
+            {
+              "actions": [
+                false,
+                false,
+                false,
+                false
+              ],
+              "condition": [],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                false
+              ]
+            },
+            {
+              "actions": [
+                false,
+                false
+              ],
+              "condition": [
+                {
+                  "values": [
+                    false
+                  ]
+                }
+              ],
+              "not_principals": [],
+              "principals": [
+                {
+                  "identifiers": [
+                    false
+                  ]
+                }
+              ],
+              "resources": [
+                false
+              ]
+            }
+          ]
+        }
+      },
+      "action_reason": "read_because_config_unknown"
+    },
+    {
+      "address": "aws_cloudtrail.secure",
+      "mode": "managed",
+      "type": "aws_cloudtrail",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "advanced_event_selector": [],
+          "cloud_watch_logs_group_arn": null,
+          "cloud_watch_logs_role_arn": null,
+          "enable_log_file_validation": true,
+          "enable_logging": true,
+          "event_selector": [],
+          "include_global_service_events": true,
+          "insight_selector": [],
+          "is_multi_region_trail": true,
+          "is_organization_trail": false,
+          "name": "enterprise-devsecops-phase5-trail",
+          "s3_key_prefix": null,
+          "sns_topic_name": null,
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          }
+        },
+        "after_unknown": {
+          "advanced_event_selector": [],
+          "arn": true,
+          "event_selector": [],
+          "home_region": true,
+          "id": true,
+          "insight_selector": [],
+          "kms_key_id": true,
+          "s3_bucket_name": true,
+          "sns_topic_arn": true,
+          "tags": {},
+          "tags_all": {}
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "advanced_event_selector": [],
+          "event_selector": [],
+          "insight_selector": [],
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_default_security_group.secure",
+      "mode": "managed",
+      "type": "aws_default_security_group",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "egress": [],
+          "ingress": [],
+          "revoke_rules_on_delete": false,
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "description": true,
+          "egress": [],
+          "id": true,
+          "ingress": [],
+          "name": true,
+          "name_prefix": true,
+          "owner_id": true,
+          "tags": {},
+          "tags_all": {},
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "egress": [],
+          "ingress": [],
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_flow_log.secure",
+      "mode": "managed",
+      "type": "aws_flow_log",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "deliver_cross_account_role": null,
+          "destination_options": [],
+          "eni_id": null,
+          "iam_role_arn": null,
+          "log_destination_type": "s3",
+          "max_aggregation_interval": 600,
+          "subnet_id": null,
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "traffic_type": "ALL",
+          "transit_gateway_attachment_id": null,
+          "transit_gateway_id": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "destination_options": [],
+          "id": true,
+          "log_destination": true,
+          "log_format": true,
+          "log_group_name": true,
+          "tags": {},
+          "tags_all": {},
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "destination_options": [],
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_kms_key.secure",
+      "mode": "managed",
+      "type": "aws_kms_key",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bypass_policy_lockout_safety_check": false,
+          "custom_key_store_id": null,
+          "customer_master_key_spec": "SYMMETRIC_DEFAULT",
+          "deletion_window_in_days": null,
+          "description": "KMS key for positive policy test",
+          "enable_key_rotation": true,
+          "is_enabled": true,
+          "key_usage": "ENCRYPT_DECRYPT",
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "timeouts": null,
+          "xks_key_id": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "id": true,
+          "key_id": true,
+          "multi_region": true,
+          "policy": true,
+          "rotation_period_in_days": true,
+          "tags": {},
+          "tags_all": {}
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_kms_key_policy.secure",
+      "mode": "managed",
+      "type": "aws_kms_key_policy",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bypass_policy_lockout_safety_check": false
+        },
+        "after_unknown": {
+          "id": true,
+          "key_id": true,
+          "policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_network_interface.secure",
+      "mode": "managed",
+      "type": "aws_network_interface",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": null,
+          "ipv6_address_list_enabled": false,
+          "private_ip_list_enabled": false,
+          "source_dest_check": true,
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "attachment": true,
+          "enable_primary_ipv6": true,
+          "id": true,
+          "interface_type": true,
+          "ipv4_prefix_count": true,
+          "ipv4_prefixes": true,
+          "ipv6_address_count": true,
+          "ipv6_address_list": true,
+          "ipv6_addresses": true,
+          "ipv6_prefix_count": true,
+          "ipv6_prefixes": true,
+          "mac_address": true,
+          "outpost_arn": true,
+          "owner_id": true,
+          "private_dns_name": true,
+          "private_ip": true,
+          "private_ip_list": true,
+          "private_ips": true,
+          "private_ips_count": true,
+          "security_groups": true,
+          "subnet_id": true,
+          "tags": {},
+          "tags_all": {}
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "attachment": [],
+          "ipv4_prefixes": [],
+          "ipv6_address_list": [],
+          "ipv6_addresses": [],
+          "ipv6_prefixes": [],
+          "private_ip_list": [],
+          "private_ips": [],
+          "security_groups": [],
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.access_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "access_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "enterprise-devsecops-phase5-access-logs",
+          "force_destroy": false,
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "timeouts": null
+        },
+        "after_unknown": {
+          "acceleration_status": true,
+          "acl": true,
+          "arn": true,
+          "bucket_domain_name": true,
+          "bucket_prefix": true,
+          "bucket_regional_domain_name": true,
+          "cors_rule": true,
+          "grant": true,
+          "hosted_zone_id": true,
+          "id": true,
+          "lifecycle_rule": true,
+          "logging": true,
+          "object_lock_configuration": true,
+          "object_lock_enabled": true,
+          "policy": true,
+          "region": true,
+          "replication_configuration": true,
+          "request_payer": true,
+          "server_side_encryption_configuration": true,
+          "tags": {},
+          "tags_all": {},
+          "versioning": true,
+          "website": true,
+          "website_domain": true,
+          "website_endpoint": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "cors_rule": [],
+          "grant": [],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags": {},
+          "tags_all": {},
+          "versioning": [],
+          "website": []
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket.secure",
+      "mode": "managed",
+      "type": "aws_s3_bucket",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "bucket": "enterprise-devsecops-phase4-secure-test",
+          "force_destroy": false,
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "timeouts": null
+        },
+        "after_unknown": {
+          "acceleration_status": true,
+          "acl": true,
+          "arn": true,
+          "bucket_domain_name": true,
+          "bucket_prefix": true,
+          "bucket_regional_domain_name": true,
+          "cors_rule": true,
+          "grant": true,
+          "hosted_zone_id": true,
+          "id": true,
+          "lifecycle_rule": true,
+          "logging": true,
+          "object_lock_configuration": true,
+          "object_lock_enabled": true,
+          "policy": true,
+          "region": true,
+          "replication_configuration": true,
+          "request_payer": true,
+          "server_side_encryption_configuration": true,
+          "tags": {},
+          "tags_all": {},
+          "versioning": true,
+          "website": true,
+          "website_domain": true,
+          "website_endpoint": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "cors_rule": [],
+          "grant": [],
+          "lifecycle_rule": [],
+          "logging": [],
+          "object_lock_configuration": [],
+          "replication_configuration": [],
+          "server_side_encryption_configuration": [],
+          "tags": {},
+          "tags_all": {},
+          "versioning": [],
+          "website": []
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_lifecycle_configuration.access_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_lifecycle_configuration",
+      "name": "access_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "rule": [
+            {
+              "abort_incomplete_multipart_upload": [
+                {
+                  "days_after_initiation": 7
+                }
+              ],
+              "expiration": [
+                {
+                  "date": null,
+                  "days": 365,
+                  "expired_object_delete_marker": false
+                }
+              ],
+              "filter": [
+                {
+                  "and": [],
+                  "object_size_greater_than": null,
+                  "object_size_less_than": null,
+                  "prefix": "",
+                  "tag": []
+                }
+              ],
+              "id": "log-retention",
+              "noncurrent_version_expiration": [
+                {
+                  "newer_noncurrent_versions": null,
+                  "noncurrent_days": 90
+                }
+              ],
+              "noncurrent_version_transition": [],
+              "prefix": "",
+              "status": "Enabled",
+              "transition": []
+            }
+          ],
+          "timeouts": null,
+          "transition_default_minimum_object_size": "all_storage_classes_128K"
+        },
+        "after_unknown": {
+          "bucket": true,
+          "expected_bucket_owner": true,
+          "id": true,
+          "rule": [
+            {
+              "abort_incomplete_multipart_upload": [
+                {}
+              ],
+              "expiration": [
+                {}
+              ],
+              "filter": [
+                {
+                  "and": [],
+                  "tag": []
+                }
+              ],
+              "noncurrent_version_expiration": [
+                {}
+              ],
+              "noncurrent_version_transition": [],
+              "transition": []
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "rule": [
+            {
+              "abort_incomplete_multipart_upload": [
+                {}
+              ],
+              "expiration": [
+                {}
+              ],
+              "filter": [
+                {
+                  "and": [],
+                  "tag": []
+                }
+              ],
+              "noncurrent_version_expiration": [
+                {}
+              ],
+              "noncurrent_version_transition": [],
+              "transition": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_lifecycle_configuration.secure",
+      "mode": "managed",
+      "type": "aws_s3_bucket_lifecycle_configuration",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "rule": [
+            {
+              "abort_incomplete_multipart_upload": [
+                {
+                  "days_after_initiation": 7
+                }
+              ],
+              "expiration": [],
+              "filter": [
+                {
+                  "and": [],
+                  "object_size_greater_than": null,
+                  "object_size_less_than": null,
+                  "prefix": "",
+                  "tag": []
+                }
+              ],
+              "id": "expire-noncurrent-versions",
+              "noncurrent_version_expiration": [
+                {
+                  "newer_noncurrent_versions": null,
+                  "noncurrent_days": 90
+                }
+              ],
+              "noncurrent_version_transition": [],
+              "prefix": "",
+              "status": "Enabled",
+              "transition": []
+            }
+          ],
+          "timeouts": null,
+          "transition_default_minimum_object_size": "all_storage_classes_128K"
+        },
+        "after_unknown": {
+          "bucket": true,
+          "expected_bucket_owner": true,
+          "id": true,
+          "rule": [
+            {
+              "abort_incomplete_multipart_upload": [
+                {}
+              ],
+              "expiration": [],
+              "filter": [
+                {
+                  "and": [],
+                  "tag": []
+                }
+              ],
+              "noncurrent_version_expiration": [
+                {}
+              ],
+              "noncurrent_version_transition": [],
+              "transition": []
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "rule": [
+            {
+              "abort_incomplete_multipart_upload": [
+                {}
+              ],
+              "expiration": [],
+              "filter": [
+                {
+                  "and": [],
+                  "tag": []
+                }
+              ],
+              "noncurrent_version_expiration": [
+                {}
+              ],
+              "noncurrent_version_transition": [],
+              "transition": []
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_logging.secure",
+      "mode": "managed",
+      "type": "aws_s3_bucket_logging",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "expected_bucket_owner": null,
+          "target_grant": [],
+          "target_object_key_format": [],
+          "target_prefix": "access-logs/"
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true,
+          "target_bucket": true,
+          "target_grant": [],
+          "target_object_key_format": []
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "target_grant": [],
+          "target_object_key_format": []
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_policy.access_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_policy",
+      "name": "access_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {},
+        "after_unknown": {
+          "bucket": true,
+          "id": true,
+          "policy": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.access_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "access_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_public_access_block.secure",
+      "mode": "managed",
+      "type": "aws_s3_bucket_public_access_block",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "block_public_acls": true,
+          "block_public_policy": true,
+          "ignore_public_acls": true,
+          "restrict_public_buckets": true
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.access_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "access_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "expected_bucket_owner": null,
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "kms_master_key_id": "",
+                  "sse_algorithm": "AES256"
+                }
+              ],
+              "bucket_key_enabled": null
+            }
+          ]
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true,
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {}
+              ]
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {}
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_server_side_encryption_configuration.secure",
+      "mode": "managed",
+      "type": "aws_s3_bucket_server_side_encryption_configuration",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "expected_bucket_owner": null,
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "sse_algorithm": "aws:kms"
+                }
+              ],
+              "bucket_key_enabled": null
+            }
+          ]
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true,
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {
+                  "kms_master_key_id": true
+                }
+              ]
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "rule": [
+            {
+              "apply_server_side_encryption_by_default": [
+                {}
+              ]
+            }
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_versioning.access_logs",
+      "mode": "managed",
+      "type": "aws_s3_bucket_versioning",
+      "name": "access_logs",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "expected_bucket_owner": null,
+          "mfa": null,
+          "versioning_configuration": [
+            {
+              "status": "Enabled"
+            }
+          ]
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true,
+          "versioning_configuration": [
+            {
+              "mfa_delete": true
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "versioning_configuration": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_s3_bucket_versioning.secure",
+      "mode": "managed",
+      "type": "aws_s3_bucket_versioning",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "expected_bucket_owner": null,
+          "mfa": null,
+          "versioning_configuration": [
+            {
+              "status": "Enabled"
+            }
+          ]
+        },
+        "after_unknown": {
+          "bucket": true,
+          "id": true,
+          "versioning_configuration": [
+            {
+              "mfa_delete": true
+            }
+          ]
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "versioning_configuration": [
+            {}
+          ]
+        }
+      }
+    },
+    {
+      "address": "aws_security_group.secure",
+      "mode": "managed",
+      "type": "aws_security_group",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "description": "Positive policy test",
+          "ingress": [
+            {
+              "cidr_blocks": [
+                "0.0.0.0/0"
+              ],
+              "description": "Allow HTTPS traffic for security policy testing",
+              "from_port": 443,
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "protocol": "tcp",
+              "security_groups": [],
+              "self": false,
+              "to_port": 443
+            }
+          ],
+          "name": "phase4-secure-security-group",
+          "revoke_rules_on_delete": false,
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "timeouts": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "egress": true,
+          "id": true,
+          "ingress": [
+            {
+              "cidr_blocks": [
+                false
+              ],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "name_prefix": true,
+          "owner_id": true,
+          "tags": {},
+          "tags_all": {},
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "egress": [],
+          "ingress": [
+            {
+              "cidr_blocks": [
+                false
+              ],
+              "ipv6_cidr_blocks": [],
+              "prefix_list_ids": [],
+              "security_groups": []
+            }
+          ],
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_subnet.secure",
+      "mode": "managed",
+      "type": "aws_subnet",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "assign_ipv6_address_on_creation": false,
+          "cidr_block": "10.50.1.0/24",
+          "customer_owned_ipv4_pool": null,
+          "enable_dns64": false,
+          "enable_lni_at_device_index": null,
+          "enable_resource_name_dns_a_record_on_launch": false,
+          "enable_resource_name_dns_aaaa_record_on_launch": false,
+          "ipv6_cidr_block": null,
+          "ipv6_native": false,
+          "map_customer_owned_ip_on_launch": null,
+          "map_public_ip_on_launch": false,
+          "outpost_arn": null,
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "timeouts": null
+        },
+        "after_unknown": {
+          "arn": true,
+          "availability_zone": true,
+          "availability_zone_id": true,
+          "id": true,
+          "ipv6_cidr_block_association_id": true,
+          "owner_id": true,
+          "private_dns_hostname_type_on_launch": true,
+          "tags": {},
+          "tags_all": {},
+          "vpc_id": true
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_vpc.secure",
+      "mode": "managed",
+      "type": "aws_vpc",
+      "name": "secure",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "assign_generated_ipv6_cidr_block": null,
+          "cidr_block": "10.50.0.0/16",
+          "enable_dns_hostnames": true,
+          "enable_dns_support": true,
+          "instance_tenancy": "default",
+          "ipv4_ipam_pool_id": null,
+          "ipv4_netmask_length": null,
+          "ipv6_ipam_pool_id": null,
+          "ipv6_netmask_length": null,
+          "tags": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          },
+          "tags_all": {
+            "CostCenter": "Security",
+            "Environment": "dev",
+            "Owner": "SecurityTeam",
+            "Project": "Enterprise-DevSecOps"
+          }
+        },
+        "after_unknown": {
+          "arn": true,
+          "default_network_acl_id": true,
+          "default_route_table_id": true,
+          "default_security_group_id": true,
+          "dhcp_options_id": true,
+          "enable_network_address_usage_metrics": true,
+          "id": true,
+          "ipv6_association_id": true,
+          "ipv6_cidr_block": true,
+          "ipv6_cidr_block_network_border_group": true,
+          "main_route_table_id": true,
+          "owner_id": true,
+          "tags": {},
+          "tags_all": {}
+        },
+        "before_sensitive": false,
+        "after_sensitive": {
+          "tags": {},
+          "tags_all": {}
+        }
+      }
+    },
+    {
+      "address": "aws_snapshot_create_volume_permission.phase17_test",
+      "mode": "managed",
+      "type": "aws_snapshot_create_volume_permission",
+      "name": "phase17_test",
+      "provider_name": "registry.terraform.io/hashicorp/aws",
+      "change": {
+        "actions": [
+          "create"
+        ],
+        "before": null,
+        "after": {
+          "account_id": "all",
+          "snapshot_id": "snap-0123456789abcdef0"
+        },
+        "after_unknown": {},
+        "before_sensitive": false,
+        "after_sensitive": {}
+      }
+    }
+  ],
+  "configuration": {
+    "provider_config": {
+      "aws": {
+        "name": "aws",
+        "full_name": "registry.terraform.io/hashicorp/aws",
+        "version_constraint": "5.100.0",
+        "expressions": {
+          "region": {
+            "constant_value": "us-east-1"
+          },
+          "skip_credentials_validation": {
+            "constant_value": true
+          },
+          "skip_metadata_api_check": {
+            "constant_value": true
+          },
+          "skip_requesting_account_id": {
+            "constant_value": true
+          }
+        }
+      }
+    },
+    "root_module": {
+      "resources": [
+        {
+          "address": "aws_cloudtrail.secure",
+          "mode": "managed",
+          "type": "aws_cloudtrail",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "enable_log_file_validation": {
+              "constant_value": true
+            },
+            "enable_logging": {
+              "constant_value": true
+            },
+            "include_global_service_events": {
+              "constant_value": true
+            },
+            "is_multi_region_trail": {
+              "constant_value": true
+            },
+            "kms_key_id": {
+              "references": [
+                "aws_kms_key.secure.arn",
+                "aws_kms_key.secure"
+              ]
+            },
+            "name": {
+              "references": [
+                "local.phase5_cloudtrail_name"
+              ]
+            },
+            "s3_bucket_name": {
+              "references": [
+                "aws_s3_bucket.access_logs.id",
+                "aws_s3_bucket.access_logs"
+              ]
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            }
+          },
+          "schema_version": 1,
+          "depends_on": [
+            "aws_s3_bucket_policy.access_logs",
+            "aws_kms_key_policy.secure"
+          ]
+        },
+        {
+          "address": "aws_default_security_group.secure",
+          "mode": "managed",
+          "type": "aws_default_security_group",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "egress": {
+              "constant_value": []
+            },
+            "ingress": {
+              "constant_value": []
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.secure.id",
+                "aws_vpc.secure"
+              ]
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "aws_flow_log.secure",
+          "mode": "managed",
+          "type": "aws_flow_log",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "log_destination": {
+              "references": [
+                "aws_s3_bucket.access_logs.arn",
+                "aws_s3_bucket.access_logs"
+              ]
+            },
+            "log_destination_type": {
+              "constant_value": "s3"
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            },
+            "traffic_type": {
+              "constant_value": "ALL"
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.secure.id",
+                "aws_vpc.secure"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_kms_key.secure",
+          "mode": "managed",
+          "type": "aws_kms_key",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "description": {
+              "constant_value": "KMS key for positive policy test"
+            },
+            "enable_key_rotation": {
+              "constant_value": true
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_kms_key_policy.secure",
+          "mode": "managed",
+          "type": "aws_kms_key_policy",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "key_id": {
+              "references": [
+                "aws_kms_key.secure.id",
+                "aws_kms_key.secure"
+              ]
+            },
+            "policy": {
+              "references": [
+                "data.aws_iam_policy_document.kms.json",
+                "data.aws_iam_policy_document.kms"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_network_interface.secure",
+          "mode": "managed",
+          "type": "aws_network_interface",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "security_groups": {
+              "references": [
+                "aws_security_group.secure.id",
+                "aws_security_group.secure"
+              ]
+            },
+            "subnet_id": {
+              "references": [
+                "aws_subnet.secure.id",
+                "aws_subnet.secure"
+              ]
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "access_logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "constant_value": "enterprise-devsecops-phase5-access-logs"
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "constant_value": "enterprise-devsecops-phase4-secure-test"
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_lifecycle_configuration.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_lifecycle_configuration",
+          "name": "access_logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.access_logs.id",
+                "aws_s3_bucket.access_logs"
+              ]
+            },
+            "rule": [
+              {
+                "abort_incomplete_multipart_upload": [
+                  {
+                    "days_after_initiation": {
+                      "constant_value": 7
+                    }
+                  }
+                ],
+                "expiration": [
+                  {
+                    "days": {
+                      "constant_value": 365
+                    }
+                  }
+                ],
+                "filter": [
+                  {}
+                ],
+                "id": {
+                  "constant_value": "log-retention"
+                },
+                "noncurrent_version_expiration": [
+                  {
+                    "noncurrent_days": {
+                      "constant_value": 90
+                    }
+                  }
+                ],
+                "status": {
+                  "constant_value": "Enabled"
+                }
+              }
+            ]
+          },
+          "schema_version": 1,
+          "depends_on": [
+            "aws_s3_bucket_versioning.access_logs"
+          ]
+        },
+        {
+          "address": "aws_s3_bucket_lifecycle_configuration.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_lifecycle_configuration",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.secure.id",
+                "aws_s3_bucket.secure"
+              ]
+            },
+            "rule": [
+              {
+                "abort_incomplete_multipart_upload": [
+                  {
+                    "days_after_initiation": {
+                      "constant_value": 7
+                    }
+                  }
+                ],
+                "filter": [
+                  {}
+                ],
+                "id": {
+                  "constant_value": "expire-noncurrent-versions"
+                },
+                "noncurrent_version_expiration": [
+                  {
+                    "noncurrent_days": {
+                      "constant_value": 90
+                    }
+                  }
+                ],
+                "status": {
+                  "constant_value": "Enabled"
+                }
+              }
+            ]
+          },
+          "schema_version": 1,
+          "depends_on": [
+            "aws_s3_bucket_versioning.secure"
+          ]
+        },
+        {
+          "address": "aws_s3_bucket_logging.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_logging",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.secure.id",
+                "aws_s3_bucket.secure"
+              ]
+            },
+            "target_bucket": {
+              "references": [
+                "aws_s3_bucket.access_logs.id",
+                "aws_s3_bucket.access_logs"
+              ]
+            },
+            "target_prefix": {
+              "constant_value": "access-logs/"
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_policy.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_policy",
+          "name": "access_logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.access_logs.id",
+                "aws_s3_bucket.access_logs"
+              ]
+            },
+            "policy": {
+              "references": [
+                "data.aws_iam_policy_document.access_logs.json",
+                "data.aws_iam_policy_document.access_logs"
+              ]
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "access_logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": true
+            },
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.access_logs.id",
+                "aws_s3_bucket.access_logs"
+              ]
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "restrict_public_buckets": {
+              "constant_value": true
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_public_access_block.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_public_access_block",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "block_public_acls": {
+              "constant_value": true
+            },
+            "block_public_policy": {
+              "constant_value": true
+            },
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.secure.id",
+                "aws_s3_bucket.secure"
+              ]
+            },
+            "ignore_public_acls": {
+              "constant_value": true
+            },
+            "restrict_public_buckets": {
+              "constant_value": true
+            }
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "access_logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.access_logs.id",
+                "aws_s3_bucket.access_logs"
+              ]
+            },
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "sse_algorithm": {
+                      "constant_value": "AES256"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_server_side_encryption_configuration.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_server_side_encryption_configuration",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.secure.id",
+                "aws_s3_bucket.secure"
+              ]
+            },
+            "rule": [
+              {
+                "apply_server_side_encryption_by_default": [
+                  {
+                    "kms_master_key_id": {
+                      "references": [
+                        "aws_kms_key.secure.arn",
+                        "aws_kms_key.secure"
+                      ]
+                    },
+                    "sse_algorithm": {
+                      "constant_value": "aws:kms"
+                    }
+                  }
+                ]
+              }
+            ]
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_versioning.access_logs",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "access_logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.access_logs.id",
+                "aws_s3_bucket.access_logs"
+              ]
+            },
+            "versioning_configuration": [
+              {
+                "status": {
+                  "constant_value": "Enabled"
+                }
+              }
+            ]
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_s3_bucket_versioning.secure",
+          "mode": "managed",
+          "type": "aws_s3_bucket_versioning",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "bucket": {
+              "references": [
+                "aws_s3_bucket.secure.id",
+                "aws_s3_bucket.secure"
+              ]
+            },
+            "versioning_configuration": [
+              {
+                "status": {
+                  "constant_value": "Enabled"
+                }
+              }
+            ]
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "aws_security_group.secure",
+          "mode": "managed",
+          "type": "aws_security_group",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "description": {
+              "constant_value": "Positive policy test"
+            },
+            "ingress": {
+              "constant_value": [
+                {
+                  "cidr_blocks": [
+                    "0.0.0.0/0"
+                  ],
+                  "description": "Allow HTTPS traffic for security policy testing",
+                  "from_port": 443,
+                  "ipv6_cidr_blocks": null,
+                  "prefix_list_ids": null,
+                  "protocol": "tcp",
+                  "security_groups": null,
+                  "self": null,
+                  "to_port": 443
+                }
+              ]
+            },
+            "name": {
+              "constant_value": "phase4-secure-security-group"
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.secure.id",
+                "aws_vpc.secure"
+              ]
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "aws_subnet.secure",
+          "mode": "managed",
+          "type": "aws_subnet",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": "10.50.1.0/24"
+            },
+            "map_public_ip_on_launch": {
+              "constant_value": false
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            },
+            "vpc_id": {
+              "references": [
+                "aws_vpc.secure.id",
+                "aws_vpc.secure"
+              ]
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "aws_vpc.secure",
+          "mode": "managed",
+          "type": "aws_vpc",
+          "name": "secure",
+          "provider_config_key": "aws",
+          "expressions": {
+            "cidr_block": {
+              "constant_value": "10.50.0.0/16"
+            },
+            "enable_dns_hostnames": {
+              "constant_value": true
+            },
+            "enable_dns_support": {
+              "constant_value": true
+            },
+            "tags": {
+              "references": [
+                "local.mandatory_tags"
+              ]
+            }
+          },
+          "schema_version": 1
+        },
+        {
+          "address": "data.aws_iam_policy_document.access_logs",
+          "mode": "data",
+          "type": "aws_iam_policy_document",
+          "name": "access_logs",
+          "provider_config_key": "aws",
+          "expressions": {
+            "statement": [
+              {
+                "actions": {
+                  "constant_value": [
+                    "s3:PutObject"
+                  ]
+                },
+                "condition": [
+                  {
+                    "test": {
+                      "constant_value": "StringEquals"
+                    },
+                    "values": {
+                      "constant_value": [
+                        "123456789012"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "aws:SourceAccount"
+                    }
+                  },
+                  {
+                    "test": {
+                      "constant_value": "ArnLike"
+                    },
+                    "values": {
+                      "references": [
+                        "aws_s3_bucket.secure.arn",
+                        "aws_s3_bucket.secure"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "aws:SourceArn"
+                    }
+                  }
+                ],
+                "effect": {
+                  "constant_value": "Allow"
+                },
+                "principals": [
+                  {
+                    "identifiers": {
+                      "constant_value": [
+                        "logging.s3.amazonaws.com"
+                      ]
+                    },
+                    "type": {
+                      "constant_value": "Service"
+                    }
+                  }
+                ],
+                "resources": {
+                  "references": [
+                    "aws_s3_bucket.access_logs.arn",
+                    "aws_s3_bucket.access_logs"
+                  ]
+                },
+                "sid": {
+                  "constant_value": "AllowS3ServerAccessLogging"
+                }
+              },
+              {
+                "actions": {
+                  "constant_value": [
+                    "s3:GetBucketAcl",
+                    "s3:ListBucket"
+                  ]
+                },
+                "condition": [
+                  {
+                    "test": {
+                      "constant_value": "StringEquals"
+                    },
+                    "values": {
+                      "constant_value": [
+                        "123456789012"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "aws:SourceAccount"
+                    }
+                  },
+                  {
+                    "test": {
+                      "constant_value": "ArnLike"
+                    },
+                    "values": {
+                      "constant_value": [
+                        "arn:aws:logs:us-east-1:123456789012:*"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "aws:SourceArn"
+                    }
+                  }
+                ],
+                "effect": {
+                  "constant_value": "Allow"
+                },
+                "principals": [
+                  {
+                    "identifiers": {
+                      "constant_value": [
+                        "delivery.logs.amazonaws.com"
+                      ]
+                    },
+                    "type": {
+                      "constant_value": "Service"
+                    }
+                  }
+                ],
+                "resources": {
+                  "references": [
+                    "aws_s3_bucket.access_logs.arn",
+                    "aws_s3_bucket.access_logs"
+                  ]
+                },
+                "sid": {
+                  "constant_value": "AllowVPCFlowLogsBucketAccess"
+                }
+              },
+              {
+                "actions": {
+                  "constant_value": [
+                    "s3:PutObject"
+                  ]
+                },
+                "condition": [
+                  {
+                    "test": {
+                      "constant_value": "StringEquals"
+                    },
+                    "values": {
+                      "constant_value": [
+                        "123456789012"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "aws:SourceAccount"
+                    }
+                  },
+                  {
+                    "test": {
+                      "constant_value": "ArnLike"
+                    },
+                    "values": {
+                      "constant_value": [
+                        "arn:aws:logs:us-east-1:123456789012:*"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "aws:SourceArn"
+                    }
+                  }
+                ],
+                "effect": {
+                  "constant_value": "Allow"
+                },
+                "principals": [
+                  {
+                    "identifiers": {
+                      "constant_value": [
+                        "delivery.logs.amazonaws.com"
+                      ]
+                    },
+                    "type": {
+                      "constant_value": "Service"
+                    }
+                  }
+                ],
+                "resources": {
+                  "references": [
+                    "aws_s3_bucket.access_logs.arn",
+                    "aws_s3_bucket.access_logs"
+                  ]
+                },
+                "sid": {
+                  "constant_value": "AllowVPCFlowLogsDelivery"
+                }
+              },
+              {
+                "actions": {
+                  "constant_value": [
+                    "s3:GetBucketAcl"
+                  ]
+                },
+                "condition": [
+                  {
+                    "test": {
+                      "constant_value": "StringEquals"
+                    },
+                    "values": {
+                      "references": [
+                        "local.phase5_cloudtrail_arn"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "aws:SourceArn"
+                    }
+                  }
+                ],
+                "effect": {
+                  "constant_value": "Allow"
+                },
+                "principals": [
+                  {
+                    "identifiers": {
+                      "constant_value": [
+                        "cloudtrail.amazonaws.com"
+                      ]
+                    },
+                    "type": {
+                      "constant_value": "Service"
+                    }
+                  }
+                ],
+                "resources": {
+                  "references": [
+                    "aws_s3_bucket.access_logs.arn",
+                    "aws_s3_bucket.access_logs"
+                  ]
+                },
+                "sid": {
+                  "constant_value": "AllowCloudTrailBucketAclCheck"
+                }
+              },
+              {
+                "actions": {
+                  "constant_value": [
+                    "s3:PutObject"
+                  ]
+                },
+                "condition": [
+                  {
+                    "test": {
+                      "constant_value": "StringEquals"
+                    },
+                    "values": {
+                      "constant_value": [
+                        "bucket-owner-full-control"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "s3:x-amz-acl"
+                    }
+                  },
+                  {
+                    "test": {
+                      "constant_value": "StringEquals"
+                    },
+                    "values": {
+                      "references": [
+                        "local.phase5_cloudtrail_arn"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "aws:SourceArn"
+                    }
+                  },
+                  {
+                    "test": {
+                      "constant_value": "StringEquals"
+                    },
+                    "values": {
+                      "references": [
+                        "local.phase5_account_id"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "aws:SourceAccount"
+                    }
+                  }
+                ],
+                "effect": {
+                  "constant_value": "Allow"
+                },
+                "principals": [
+                  {
+                    "identifiers": {
+                      "constant_value": [
+                        "cloudtrail.amazonaws.com"
+                      ]
+                    },
+                    "type": {
+                      "constant_value": "Service"
+                    }
+                  }
+                ],
+                "resources": {
+                  "references": [
+                    "aws_s3_bucket.access_logs.arn",
+                    "aws_s3_bucket.access_logs",
+                    "local.phase5_account_id"
+                  ]
+                },
+                "sid": {
+                  "constant_value": "AllowCloudTrailLogDelivery"
+                }
+              }
+            ]
+          },
+          "schema_version": 0
+        },
+        {
+          "address": "data.aws_iam_policy_document.kms",
+          "mode": "data",
+          "type": "aws_iam_policy_document",
+          "name": "kms",
+          "provider_config_key": "aws",
+          "expressions": {
+            "statement": [
+              {
+                "actions": {
+                  "constant_value": [
+                    "kms:DescribeKey",
+                    "kms:EnableKeyRotation",
+                    "kms:GetKeyPolicy",
+                    "kms:PutKeyPolicy"
+                  ]
+                },
+                "effect": {
+                  "constant_value": "Allow"
+                },
+                "principals": [
+                  {
+                    "identifiers": {
+                      "constant_value": [
+                        "arn:aws:iam::123456789012:role/Phase5KMSAdministrator"
+                      ]
+                    },
+                    "type": {
+                      "constant_value": "AWS"
+                    }
+                  }
+                ],
+                "resources": {
+                  "references": [
+                    "aws_kms_key.secure.arn",
+                    "aws_kms_key.secure"
+                  ]
+                },
+                "sid": {
+                  "constant_value": "KeyAdministration"
+                }
+              },
+              {
+                "actions": {
+                  "constant_value": [
+                    "kms:Encrypt",
+                    "kms:Decrypt",
+                    "kms:GenerateDataKey",
+                    "kms:DescribeKey"
+                  ]
+                },
+                "effect": {
+                  "constant_value": "Allow"
+                },
+                "principals": [
+                  {
+                    "identifiers": {
+                      "constant_value": [
+                        "arn:aws:iam::123456789012:role/Phase5S3ServiceRole"
+                      ]
+                    },
+                    "type": {
+                      "constant_value": "AWS"
+                    }
+                  }
+                ],
+                "resources": {
+                  "references": [
+                    "aws_kms_key.secure.arn",
+                    "aws_kms_key.secure"
+                  ]
+                },
+                "sid": {
+                  "constant_value": "KeyUsage"
+                }
+              },
+              {
+                "actions": {
+                  "constant_value": [
+                    "kms:GenerateDataKey*",
+                    "kms:DescribeKey"
+                  ]
+                },
+                "condition": [
+                  {
+                    "test": {
+                      "constant_value": "StringLike"
+                    },
+                    "values": {
+                      "references": [
+                        "local.phase5_cloudtrail_arn"
+                      ]
+                    },
+                    "variable": {
+                      "constant_value": "kms:EncryptionContext:aws:cloudtrail:arn"
+                    }
+                  }
+                ],
+                "effect": {
+                  "constant_value": "Allow"
+                },
+                "principals": [
+                  {
+                    "identifiers": {
+                      "constant_value": [
+                        "cloudtrail.amazonaws.com"
+                      ]
+                    },
+                    "type": {
+                      "constant_value": "Service"
+                    }
+                  }
+                ],
+                "resources": {
+                  "constant_value": [
+                    "*"
+                  ]
+                },
+                "sid": {
+                  "constant_value": "AllowCloudTrailToEncryptLogs"
+                }
+              }
+            ]
+          },
+          "schema_version": 0
+        }
+      ]
+    }
+  },
+  "relevant_attributes": [
+    {
+      "resource": "aws_s3_bucket.access_logs",
+      "attribute": [
+        "id"
+      ]
+    },
+    {
+      "resource": "aws_s3_bucket.secure",
+      "attribute": [
+        "arn"
+      ]
+    },
+    {
+      "resource": "aws_vpc.secure",
+      "attribute": [
+        "id"
+      ]
+    },
+    {
+      "resource": "data.aws_iam_policy_document.kms",
+      "attribute": [
+        "json"
+      ]
+    },
+    {
+      "resource": "aws_kms_key.secure",
+      "attribute": [
+        "arn"
+      ]
+    },
+    {
+      "resource": "aws_subnet.secure",
+      "attribute": [
+        "id"
+      ]
+    },
+    {
+      "resource": "data.aws_iam_policy_document.access_logs",
+      "attribute": [
+        "json"
+      ]
+    },
+    {
+      "resource": "aws_s3_bucket.access_logs",
+      "attribute": [
+        "arn"
+      ]
+    },
+    {
+      "resource": "aws_kms_key.secure",
+      "attribute": [
+        "id"
+      ]
+    },
+    {
+      "resource": "aws_security_group.secure",
+      "attribute": [
+        "id"
+      ]
+    },
+    {
+      "resource": "aws_s3_bucket.secure",
+      "attribute": [
+        "id"
+      ]
+    }
+  ],
+  "timestamp": "2026-12-06T20:49:01Z",
+  "applyable": true,
+  "complete": true,
+  "errored": false
+}

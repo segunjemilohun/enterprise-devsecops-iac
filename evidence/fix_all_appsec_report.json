@@ -1,0 +1,84 @@
+{
+  "mode": "all",
+  "tf_dir": "/home/ubuntu/iac-as",
+  "applied": false,
+  "rolled_back": false,
+  "stages": [
+    {
+      "stage": "appsec",
+      "status": "OK",
+      "auto_fixable": 0,
+      "report_only": 0,
+      "detail": "0 auto-fixable, 0 report-only (dry-run: AppSec fixes are delivered as a separate PR through the GitHub API, so there is no local edit to roll back)",
+      "excerpt": "Auto-fixable findings: 0 | Report-only: 0\nNo auto-fixable changes, so no PR is created."
+    },
+    {
+      "stage": "checkov-autofixer",
+      "status": "SKIPPED",
+      "detail": "no --findings"
+    },
+    {
+      "stage": "graph-fixer",
+      "status": "OK",
+      "detail": "3 edit(s) planned"
+    }
+  ],
+  "findings": [
+    {
+      "stage": "graph-fixer",
+      "rule": "G2-s3-sse",
+      "address": "aws_s3_bucket.data",
+      "file": "storage.tf",
+      "line": 1,
+      "class": "AUTO",
+      "action_or_guidance": "Append aws_s3_bucket_server_side_encryption_configuration.data (AES256) referencing aws_s3_bucket.data.id"
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G3-open-egress",
+      "address": "aws_security_group.open",
+      "file": "network.tf",
+      "line": 4,
+      "class": "AUTO",
+      "action_or_guidance": "Restrict open egress block. BEFORE: all protocols and ports to the internet. AFTER: only tcp/443, udp/53, udp/123. All other outbound traffic from this group is now BLOCKED (for example DNS udp/53, NTP udp/123 or ICMP, unless listed in --egress-profile)."
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G3-open-egress",
+      "address": "aws_vpc_security_group_egress_rule.all",
+      "file": "network.tf",
+      "line": 12,
+      "class": "AUTO",
+      "action_or_guidance": "Restrict open egress rule. BEFORE: all protocols and ports to the internet. AFTER: only tcp/443, udp/53, udp/123. All other outbound traffic from this group is now BLOCKED (for example DNS udp/53, NTP udp/123 or ICMP, unless listed in --egress-profile)."
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G2-sink-encryption",
+      "address": "aws_db_instance.main",
+      "file": "storage.tf",
+      "line": 19,
+      "class": "MANUAL",
+      "action_or_guidance": "Encryption at rest cannot be enabled in place; changing storage_encrypted forces replacement and would destroy data. Snapshot the instance, copy the snapshot with encryption (kms_key_id), restore it as a new aws_db_instance, cut over, then remove the old one."
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G2-sink-encryption",
+      "address": "aws_ebs_volume.scratch",
+      "file": "storage.tf",
+      "line": 30,
+      "class": "MANUAL",
+      "action_or_guidance": "Encryption cannot be enabled in place; changing encrypted forces replacement and would destroy data. Snapshot the volume, create an encrypted volume from the snapshot, re-attach it, then remove the old volume."
+    },
+    {
+      "stage": "graph-fixer",
+      "rule": "G1-privesc-pair",
+      "address": "aws_iam_role.deployer",
+      "file": "iam.tf",
+      "line": 1,
+      "class": "MANUAL",
+      "action_or_guidance": "Role can iam:PassRole and create compute (lambda:createfunction). Scope iam:PassRole Resource to specific role ARNs, add an iam:PassedToService condition, and split the creation permission into a separate role. Not auto-fixed: the right scope depends on which role and service need it."
+    }
+  ],
+  "checks": [],
+  "exit_code": 0
+}

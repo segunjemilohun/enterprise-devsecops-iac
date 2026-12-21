@@ -1,0 +1,61 @@
+PR17 LOCAL TOOLCHAIN VERSIONS
+2026-12-17T17:27:56+01:00
+===== PYTHON =====
+Python 3.10.12
+pytest 9.1.1
+===== OPA =====
+Version: 1.9.0
+Build Commit: c49e670294e45bb3fd76b9e945cf821478a4bbfc
+Build Timestamp: 2025-09-26T08:53:51Z
+Build Hostname:
+Go Version: go1.25.1
+Platform: linux/amd64
+Rego Version: v1
+WebAssembly: unavailable
+===== TERRAFORM =====
+Terraform v1.16.1
+on linux_amd64
+
+Your version of Terraform is out of date! The latest version
+is 1.17.3. You can update by downloading from https://developer.hashicorp.com/terraform/install
+===== TFLINT =====
+TFLint version 0.66.0
++ ruleset.terraform (0.17.0-bundled)
+===== CHECKOV =====
+3.3.16
+===== SEMGREP =====
+
+A new version of Semgrep is available. See https://semgrep.dev/docs/upgrading
+
+Versions prior to 1.76.0 are no longer supported by Semgrep.dev, please upgrade.
+1.56.0
+===== GITLEAKS =====
+8.30.1
+===== CONFTEST =====
+Conftest: 0.69.0
+OPA: 1.19.0
+
+===== SUPPLEMENTAL TOOLCHAIN VERSION CHECK =====
+
+Verified: 2026-12-21
+
+Python: 3.10.12
+pytest: 9.1.1
+Standalone OPA: 1.20.1
+OPA executable: /usr/local/bin/opa
+Terraform: 1.16.1
+TFLint: 0.66.0
+TFLint ruleset: 0.17.0
+Checkov: 3.3.16
+Semgrep: 1.56.0
+Gitleaks: 8.30.1
+Conftest: 0.69.0
+Conftest embedded OPA: 1.19.0
+
+Semgrep warning:
+Version 1.56.0 is below 1.76.0, which Semgrep reports
+as unsupported by Semgrep.dev.
+
+This is a supplemental version check. The 2026-12-17
+toolchain snapshot above is retained as historical evidence.
+No tool upgrades are implied by this record.

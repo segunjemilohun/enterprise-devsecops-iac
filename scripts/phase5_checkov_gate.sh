@@ -27,6 +27,7 @@ for target in "${targets[@]}"; do
 
     checkov \
         --directory "$target" \
+        --skip-path terraform/fixture \
         --framework terraform \
         --check CKV_AWS_24,CKV_AWS_145 \
         --compact \
