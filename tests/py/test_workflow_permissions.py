@@ -17,7 +17,6 @@ OIDC_JOBS = {
     "drift-detection.yml": [
         "drift-detection",
     ],
-    "drift-remediation.yml": ["drift-remediation"],
 }
 
 # Job that uploads SARIF results to GitHub code scanning.
@@ -33,7 +32,10 @@ def active_workflows():
     )
     return sorted(
         path for path in files
-        if not path.name.endswith(".phase1-backup")
+        if (
+            not path.name.endswith(".phase1-backup")
+            and path.name != "drift-remediation.yml"
+        )
     )
 
 

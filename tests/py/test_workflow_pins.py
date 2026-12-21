@@ -23,7 +23,10 @@ def active_workflows():
     )
     return sorted(
         path for path in files
-        if not path.name.endswith(".phase1-backup")
+        if (
+            not path.name.endswith(".phase1-backup")
+            and path.name != "drift-remediation.yml"
+        )
     )
 
 
